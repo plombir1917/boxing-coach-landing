@@ -128,7 +128,7 @@ watch(menu, async (v) => {
     <main id="top">
       <!-- первый экран -->
       <section data-nav="" class="relative h-[100svh] min-h-[640px] overflow-hidden">
-        <div class="absolute top-0 right-0 w-full h-[62%] lg:h-full lg:w-[58%] overflow-hidden">
+        <div class="absolute top-0 right-0 w-full h-[66%] lg:h-full lg:w-[58%] overflow-hidden">
           <Photo src="/img/hero-bg.jpg" alt="Игорь Плаксин на тренировке у груши" eager sizes="(min-width:1024px) 58vw, 100vw" class="hero-zoom bw-hero absolute inset-0 h-full w-full object-cover object-[27%_22%] lg:object-[30%_30%]" />
           <div class="absolute inset-y-0 left-0 hidden lg:block w-1/2 bg-gradient-to-r from-night to-transparent" />
           <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night to-transparent lg:hidden" />
@@ -137,7 +137,7 @@ watch(menu, async (v) => {
         <div class="absolute inset-0 bg-gradient-to-t from-night via-night/55 via-35% to-night/0 lg:via-night/10" />
         <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-night/70 to-transparent" />
 
-        <div class="relative h-full mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 flex flex-col justify-end pb-10 md:pb-14">
+        <div class="relative h-full mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 flex flex-col justify-end pb-5 md:pb-14">
           <h1 data-reveal class="font-display font-bold uppercase leading-[.95] tracking-[-.03em] text-[clamp(40px,8vw,72px)] lg:text-[clamp(56px,5.6vw,112px)] max-w-[11ch]">
             Бокс<br>в&nbsp;Липецке
           </h1>
@@ -151,7 +151,7 @@ watch(menu, async (v) => {
             </a>
             <a href="#training" class="inline-flex justify-center items-center px-7 h-14 rounded-full border border-white/30 hover:border-white/70 hover:bg-white/5 transition-colors text-[17px] font-semibold">Форматы тренировок</a>
           </div>
-          <div class="mt-12 md:mt-16 pt-5 border-t border-white/15 flex items-center justify-between text-sm text-bone/60">
+          <div class="mt-7 md:mt-16 pt-4 md:pt-5 border-t border-white/15 flex items-center justify-between text-sm text-bone/60">
             <span class="inline-flex items-center gap-2"><MapPin :size="16" /> {{ site.city }}, {{ site.address }}</span>
             <a href="#coach" class="hidden sm:inline-flex items-center gap-2 hover:text-bone transition-colors">Листайте <ArrowDown :size="16" /></a>
           </div>
