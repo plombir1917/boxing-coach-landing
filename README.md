@@ -1,75 +1,26 @@
-# Nuxt Minimal Starter
+# Сайт Игоря Плаксина, тренера по боксу (Липецк)
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Nuxt 4 + Tailwind 4, статическая сборка.
 
-## Setup
-
-Make sure to install dependencies:
-
-```bash
-# npm
+```sh
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+npm run dev        # http://localhost:3000
+npm run generate   # статический сайт в .output/public
 ```
 
-## Development Server
+## Где что править
 
-Start the development server on `http://localhost:3000`:
+- Тексты, цены, расписание, вопросы, контакты, список фото — `app/data/site.ts`.
+- Страница — `app/pages/index.vue`, цвета и шрифты — `app/assets/css/main.css`.
+- Фото — `public/img/*.jpg`; для каждого нужны WebP 800 и 1600 px в `public/img/w/`:
+  `ffmpeg -i x.jpg -vf "scale='min(800,iw)':-2" -c:v libwebp -quality 78 w/x-800.webp` (и так же 1600).
+- Превью ссылки в соцсетях — `public/og.jpg` (1200×630).
 
-```bash
-# npm
-npm run dev
+## Домен
 
-# pnpm
-pnpm dev
+Адрес сайта задаётся переменной `NUXT_PUBLIC_SITE_URL` (например `https://igor-plaxin.ru`) в настройках
+проекта Vercel. Пока её нет, берётся адрес `*.vercel.app`. От неё зависят canonical, превью, robots.txt и sitemap.xml.
 
-# yarn
-yarn dev
+## Выкладка
 
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Vercel собирает сайт из ветки `main` автоматически (`vercel.json`).
