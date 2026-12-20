@@ -29,7 +29,7 @@ useHead({
     { rel: 'icon', type: 'image/png', sizes: '96x96', href: '/favicon-96x96.png' },
     { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
     { rel: 'manifest', href: '/site.webmanifest' },
-    { rel: 'preload', as: 'image', type: 'image/webp', imagesrcset: '/img/w/hero-bg-800.webp 800w, /img/w/hero-bg-1200.webp 1200w, /img/w/hero-bg-1600.webp 1600w', imagesizes: '(min-width:1024px) 58vw, 100vw', fetchpriority: 'high' },
+    { rel: 'preload', as: 'image', type: 'image/webp', imagesrcset: '/img/w/hero-bg-800.webp 800w, /img/w/hero-bg-1200.webp 1200w, /img/w/hero-bg-1600.webp 1600w', imagesizes: '(min-width:1024px) max(58vw, 130vh), max(100vw, 86vh)', fetchpriority: 'high' },
   ],
   script: [{
     type: 'application/ld+json',
@@ -117,7 +117,7 @@ watch(menu, async (v) => {
       </div>
       <Transition enter-from-class="opacity-0 -translate-y-2" leave-to-class="opacity-0 -translate-y-2" enter-active-class="transition duration-200" leave-active-class="transition duration-150">
       <nav v-if="menu" id="mnav" aria-label="Основное меню" class="lg:hidden px-5 pb-6 flex flex-col text-lg">
-        <a v-for="n in nav" :key="n.href" :href="n.href" class="py-3 border-b border-white/10" :class="active === n.href ? 'text-bone' : 'text-bone/75'" @click="menu = false">{{ n.label }}</a>
+        <a v-for="n in nav" :key="n.href" :href="n.href" class="py-3 border-b border-white/10" :class="active === n.href ? 'text-bone font-semibold border-l-2 border-l-blood pl-3' : 'text-bone/75'" @click="menu = false">{{ n.label }}</a>
         <a :href="site.telegram" class="mt-5 inline-flex justify-center items-center bg-blood px-5 h-12 rounded-full font-semibold" @click="menu = false">Записаться на тренировку</a>
         <a :href="site.phoneHref" class="mt-3 inline-flex justify-center items-center gap-2 px-5 h-12 rounded-full border border-white/25 font-semibold"><Phone :size="18" /> {{ site.phone }}</a>
       </nav>
@@ -127,27 +127,27 @@ watch(menu, async (v) => {
 
     <main id="top">
       <!-- первый экран -->
-      <section data-nav="" class="relative h-[100svh] min-h-[640px] overflow-hidden">
-        <div class="absolute top-0 right-0 w-full h-[66%] lg:h-full lg:w-[58%] overflow-hidden">
-          <Photo src="/img/hero-bg.jpg" alt="Игорь Плаксин на тренировке у груши" eager sizes="(min-width:1024px) 58vw, 100vw" class="hero-zoom bw-hero absolute inset-0 h-full w-full object-cover object-[27%_22%] lg:object-[30%_30%]" />
-          <div class="absolute inset-y-0 left-0 hidden lg:block w-1/2 bg-gradient-to-r from-night to-transparent" />
+      <section data-nav="" class="relative h-[100svh] min-h-[560px] [@media(max-height:500px)]:min-h-[460px] overflow-hidden">
+        <div class="absolute top-0 right-0 w-full h-[66%] lg:h-full lg:w-[58%] [@media(max-height:500px)_and_(orientation:landscape)]:h-full [@media(max-height:500px)_and_(orientation:landscape)]:w-[55%] overflow-hidden">
+          <Photo src="/img/hero-bg.jpg" alt="Игорь Плаксин на тренировке у груши" eager sizes="(min-width:1024px) max(58vw, 130vh), max(100vw, 86vh)" class="hero-zoom bw-hero absolute inset-0 h-full w-full object-cover object-[27%_22%] lg:object-[30%_30%]" />
+          <div class="absolute inset-y-0 left-0 hidden lg:block [@media(max-height:500px)_and_(orientation:landscape)]:block w-1/2 bg-gradient-to-r from-night to-transparent" />
           <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night to-transparent lg:hidden" />
           <div class="grain absolute inset-0 pointer-events-none [mask-image:linear-gradient(to_bottom,black_55%,transparent)] lg:[mask-image:linear-gradient(to_right,transparent,black_45%)]" aria-hidden="true" />
         </div>
         <div class="absolute inset-0 bg-gradient-to-t from-night via-night/55 via-35% to-night/0 lg:via-night/10" />
         <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-night/70 to-transparent" />
 
-        <div class="relative h-full mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 flex flex-col justify-end pb-5 md:pb-14">
-          <h1 data-reveal class="font-display font-bold uppercase leading-[.95] tracking-[-.03em] text-[clamp(40px,8vw,72px)] lg:text-[clamp(56px,5.6vw,112px)] max-w-[11ch]">
+        <div class="relative h-full mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 flex flex-col justify-end pb-5 md:pb-14 [@media(max-height:500px)]:pt-20 [@media(max-height:500px)]:pb-4">
+          <h1 data-reveal class="font-display font-bold uppercase leading-[.95] tracking-[-.03em] text-[clamp(36px,8vw,72px)] lg:text-[clamp(56px,5.6vw,112px)] [@media(max-height:500px)]:text-[40px] max-w-[11ch]">
             Бокс<br>в&nbsp;Липецке
           </h1>
           <p data-reveal style="--d:120ms" class="mt-3 md:mt-4 max-w-[40ch] text-lg md:text-xl text-bone/85 leading-snug">
             {{ nb('Тренер Игорь Плаксин. Группы и персональные тренировки.') }}
           </p>
           <div data-reveal style="--d:220ms" class="mt-8 flex flex-col sm:flex-row gap-3">
-            <a :href="site.telegram" class="group inline-flex justify-center sm:justify-start items-center gap-3 bg-blood hover:bg-[#ee3229] transition-colors pl-7 pr-5 h-14 rounded-full text-[17px] font-semibold">
+            <a :href="site.telegram" class="group inline-flex justify-center sm:justify-start items-center gap-3 whitespace-nowrap max-[359px]:gap-2 max-[359px]:text-[16px] bg-blood hover:bg-[#ee3229] transition-colors pl-7 pr-5 h-14 rounded-full text-[17px] font-semibold">
               Записаться на тренировку
-              <span class="size-8 rounded-full bg-white/15 grid place-items-center transition-transform group-hover:translate-x-0.5"><ArrowRight :size="18" /></span>
+              <span class="size-8 rounded-full bg-white/15 grid place-items-center transition-transform group-hover:translate-x-0.5 max-[359px]:hidden"><ArrowRight :size="18" /></span>
             </a>
             <a href="#training" class="inline-flex justify-center items-center px-7 h-14 rounded-full border border-white/30 hover:border-white/70 hover:bg-white/5 transition-colors text-[17px] font-semibold">Форматы тренировок</a>
           </div>
@@ -242,7 +242,7 @@ watch(menu, async (v) => {
           </div>
           <div class="mt-12 grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
             <figure v-for="(g, i) in site.gallery" :key="g.src" data-reveal :style="`--d:${(i % 3) * 70}ms`" class="overflow-hidden rounded-[4px] aspect-[4/5]">
-              <Photo :src="g.src" :alt="g.alt" sizes="(min-width:1320px) 420px, (min-width:1024px) 31vw, calc(50vw - 30px)" class="bw h-full w-full object-cover" :style="{ objectPosition: g.pos || '50% 35%' }" />
+              <Photo :src="g.src" :alt="g.alt" sizes="(min-width:1320px) 560px, (min-width:1024px) 42vw, 70vw" class="bw h-full w-full object-cover" :style="{ objectPosition: g.pos || '50% 35%' }" />
             </figure>
           </div>
           <a :href="site.vk" class="sm:hidden mt-6 inline-flex items-center gap-3 min-h-11 font-semibold border-b border-white/25">Больше во ВКонтакте <ArrowRight :size="18" class="text-blood-text" /></a>
@@ -272,7 +272,7 @@ watch(menu, async (v) => {
 
       <!-- запись и контакты -->
       <section id="contacts" data-nav="#contacts" class="scroll-mt-20 relative overflow-hidden">
-        <Photo src="/img/competition3.jpg" alt="" sizes="50vw" class="bw absolute inset-0 h-full w-full object-cover object-[50%_40%] opacity-60" />
+        <Photo src="/img/competition3.jpg" alt="" sizes="max(100vw, 1000px)" class="bw absolute inset-0 h-full w-full object-cover object-[50%_40%] opacity-60" />
         <div class="absolute inset-0 bg-gradient-to-r from-night via-night/85 to-night/30" />
         <div class="absolute inset-0 bg-gradient-to-b from-night via-transparent to-night" />
         <div class="relative mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 py-24 md:py-32">
