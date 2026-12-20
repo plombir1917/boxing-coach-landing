@@ -11,6 +11,6 @@ const base = computed(() => props.src.replace(/^\/img\//, '/img/w/').replace(/\.
     :alt="alt"
     :loading="eager ? 'eager' : 'lazy'"
     :fetchpriority="eager ? 'high' : undefined"
-    decoding="async"
+    :decoding="eager ? 'sync' : 'async'"
   >
 </template>

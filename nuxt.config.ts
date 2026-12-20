@@ -13,7 +13,7 @@ export default defineNuxtConfig({
   vite: { plugins: [tailwindcss()] },
   fonts: {
     families: [
-      { name: 'Unbounded', weights: [500, 600, 700], subsets: ['cyrillic', 'latin'] },
+      { name: 'Unbounded', weights: [600, 700], subsets: ['cyrillic', 'latin'], preload: true },
       { name: 'Manrope', weights: [400, 500, 600, 700], subsets: ['cyrillic', 'latin'] },
     ],
   },
