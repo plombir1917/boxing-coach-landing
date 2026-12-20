@@ -14,9 +14,10 @@ for src in photos-src/*.jpg; do
   k=$(python3 -c "s=float('$sat');print(1.0 if s<4 else max(.30,min(.8,$TARGET/s)))")
   br=$(python3 -c "print(round(max(-.12,min(.12,($YT-float('$y'))/255*.6)),3))")
   vf="eq=saturation=$k:contrast=1.05:brightness=$br,colorbalance=rs=.10:gs=.03:bs=-.08:rm=.05:gm=.01:bm=-.05:rh=.02:bh=-.04,curves=all='0/0.02 0.25/0.22 0.75/0.74 1/0.90'"
-  ffmpeg -v error -y -i "$src" -vf "$vf" -q:v 3 "public/img/$b.jpg"
+  # цвет и уменьшение за один проход из исходника (без повторного сжатия), Lanczos — резче при уменьшении
+  ffmpeg -v error -y -i "$src" -vf "$vf" -q:v 2 "public/img/$b.jpg"
   for w in 800 1200 1600; do
-    ffmpeg -v error -y -i "public/img/$b.jpg" -vf "scale='min($w,iw)':-2" -c:v libwebp -preset photo -quality 74 "public/img/w/$b-$w.webp"
+    ffmpeg -v error -y -i "$src" -vf "$vf,scale='min($w,iw)':-2:flags=lanczos+accurate_rnd+full_chroma_int" -c:v libwebp -preset photo -quality 86 "public/img/w/$b-$w.webp"
   done
   echo "$b sat=$sat k=$k y=$y br=$br"
 done
