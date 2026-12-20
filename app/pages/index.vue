@@ -164,19 +164,22 @@ watch(menu, async (v) => {
         <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-night/70 to-transparent" />
 
         <div class="relative h-full mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 flex flex-col justify-end pb-5 md:pb-14 [@media(max-height:500px)]:pt-20 [@media(max-height:500px)]:pb-4">
-          <h1 data-reveal class="font-display font-bold uppercase leading-[.95] tracking-[-.03em] text-[clamp(28px,9.8vw,64px)] lg:text-[clamp(48px,4.4vw,92px)] [@media(max-height:500px)]:text-[34px]">
-            Тренировки<br>по&nbsp;боксу<br>в&nbsp;Липецке
-          </h1>
-          <p data-reveal style="--d:120ms" class="mt-3 md:mt-4 max-w-[40ch] text-lg md:text-xl text-bone/85 leading-snug">
-            {{ nb('Групповые и персональные занятия.') }}
-          </p>
-          <div data-reveal style="--d:220ms" class="mt-8 flex flex-col sm:flex-row gap-3">
-            <a :href="site.telegram" class="group inline-flex justify-center sm:justify-start items-center gap-3 whitespace-nowrap max-[359px]:gap-2 max-[359px]:text-[16px] bg-blood hover:bg-[#ee3229] transition-colors pl-7 pr-5 h-14 rounded-full text-[17px] font-semibold">
-              Записаться на тренировку
-              <span class="size-8 rounded-full bg-white/15 grid place-items-center transition-transform group-hover:translate-x-0.5 max-[359px]:hidden"><ArrowRight :size="18" /></span>
-            </a>
+          <!-- на десктопе заголовок с кнопкой — по центру высоты (под шапкой), адрес — внизу -->
+          <div class="lg:flex-1 lg:flex lg:flex-col lg:justify-center lg:pt-20">
+            <h1 data-reveal class="font-display font-bold uppercase leading-[.95] tracking-[-.03em] text-[clamp(28px,9.8vw,64px)] lg:text-[clamp(48px,4.4vw,92px)] [@media(max-height:500px)]:text-[34px]">
+              Тренировки<br>по&nbsp;боксу<br>в&nbsp;Липецке
+            </h1>
+            <p data-reveal style="--d:120ms" class="mt-3 md:mt-4 max-w-[40ch] text-lg md:text-xl text-bone/85 leading-snug">
+              {{ nb('Групповые и персональные занятия.') }}
+            </p>
+            <div data-reveal style="--d:220ms" class="mt-8 flex flex-col sm:flex-row gap-3">
+              <a :href="site.telegram" class="group inline-flex justify-center sm:justify-start items-center gap-3 whitespace-nowrap max-[359px]:gap-2 max-[359px]:text-[16px] bg-blood hover:bg-[#ee3229] transition-colors pl-7 pr-5 h-14 rounded-full text-[17px] font-semibold">
+                Записаться на тренировку
+                <span class="size-8 rounded-full bg-white/15 grid place-items-center transition-transform group-hover:translate-x-0.5 max-[359px]:hidden"><ArrowRight :size="18" /></span>
+              </a>
+            </div>
           </div>
-          <div class="mt-7 md:mt-16 pt-4 md:pt-5 border-t border-white/15 flex items-center justify-between text-sm text-bone/60">
+          <div class="mt-7 md:mt-16 lg:mt-0 pt-4 md:pt-5 border-t border-white/15 flex items-center justify-between text-sm text-bone/60">
             <span class="inline-flex items-center gap-2"><MapPin :size="16" /> {{ site.city }}, {{ site.address }}</span>
             <a href="#coach" class="hidden sm:inline-flex items-center gap-2 hover:text-bone transition-colors">Листайте <ArrowDown :size="16" /></a>
           </div>
