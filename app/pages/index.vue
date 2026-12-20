@@ -65,8 +65,9 @@ onMounted(() => {
   const contacts = document.getElementById('contacts')
   if (contacts) new IntersectionObserver(([e]) => { atContacts.value = !!e?.isIntersecting }, { rootMargin: '0px 0px -20% 0px' }).observe(contacts)
   // подсветка текущего раздела в меню
-  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) active.value = '#' + e.target.id }, { rootMargin: '-45% 0px -50% 0px' })
-  for (const n of nav) { const el = document.querySelector(n.href); if (el) io.observe(el) }
+  // секции без пункта меню (data-nav="") сбрасывают подсветку
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) active.value = (e.target as HTMLElement).dataset.nav ?? '' }, { rootMargin: '-45% 0px -50% 0px' })
+  document.querySelectorAll<HTMLElement>('[data-nav]').forEach(el => io.observe(el))
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.value = false })
 })
 watch(menu, (v) => { document.documentElement.style.overflow = v ? 'hidden' : '' })
@@ -97,21 +98,24 @@ const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(`Липецк,
           </button>
         </div>
       </div>
+      <Transition enter-from-class="opacity-0 -translate-y-2" leave-to-class="opacity-0 -translate-y-2" enter-active-class="transition duration-200" leave-active-class="transition duration-150">
       <nav v-if="menu" class="lg:hidden px-5 pb-6 flex flex-col text-lg">
-        <a v-for="n in nav" :key="n.href" :href="n.href" class="py-3 border-b border-white/10" @click="menu = false">{{ n.label }}</a>
+        <a v-for="n in nav" :key="n.href" :href="n.href" class="py-3 border-b border-white/10" :class="active === n.href ? 'text-bone' : 'text-bone/75'" @click="menu = false">{{ n.label }}</a>
         <a :href="site.telegram" class="mt-5 inline-flex justify-center items-center bg-blood px-5 h-12 rounded-full font-semibold" @click="menu = false">Записаться на тренировку</a>
         <a :href="site.phoneHref" class="mt-3 inline-flex justify-center items-center gap-2 px-5 h-12 rounded-full border border-white/25 font-semibold"><Phone :size="18" /> {{ site.phone }}</a>
       </nav>
+      </Transition>
     </header>
     <div v-if="menu" class="lg:hidden fixed inset-0 z-30 bg-black/60" aria-hidden="true" @click="menu = false" />
 
     <main id="top">
       <!-- первый экран -->
-      <section class="relative h-[100svh] min-h-[640px] overflow-hidden">
+      <section data-nav="" class="relative h-[100svh] min-h-[640px] overflow-hidden">
         <div class="absolute top-0 right-0 w-full h-[62%] lg:h-full lg:w-[58%] overflow-hidden">
           <Photo src="/img/hero-bg.jpg" alt="Игорь Плаксин на тренировке у груши" eager sizes="(min-width:1024px) 58vw, 100vw" class="hero-zoom bw-hero absolute inset-0 h-full w-full object-cover object-[27%_22%] lg:object-[30%_30%]" />
           <div class="absolute inset-y-0 left-0 hidden lg:block w-1/2 bg-gradient-to-r from-night to-transparent" />
           <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night to-transparent lg:hidden" />
+          <div class="grain absolute inset-0 pointer-events-none" aria-hidden="true" />
         </div>
         <div class="absolute inset-0 bg-gradient-to-t from-night via-night/55 via-35% to-night/0 lg:via-night/10" />
         <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-night/70 to-transparent" />
@@ -123,12 +127,12 @@ const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(`Липецк,
           <p data-reveal style="--d:120ms" class="mt-6 max-w-[40ch] text-lg md:text-xl text-bone/85 leading-relaxed">
             {{ nb('Тренер Игорь Плаксин. Группы и персональные тренировки.') }}
           </p>
-          <div data-reveal style="--d:220ms" class="mt-8 flex flex-wrap gap-3">
-            <a :href="site.telegram" class="group inline-flex items-center gap-3 bg-blood hover:bg-[#ee3229] transition-colors pl-7 pr-5 h-14 rounded-full text-[17px] font-semibold">
+          <div data-reveal style="--d:220ms" class="mt-8 flex flex-col sm:flex-row gap-3">
+            <a :href="site.telegram" class="group inline-flex justify-center sm:justify-start items-center gap-3 bg-blood hover:bg-[#ee3229] transition-colors pl-7 pr-5 h-14 rounded-full text-[17px] font-semibold">
               Записаться на тренировку
               <span class="size-8 rounded-full bg-white/15 grid place-items-center transition-transform group-hover:translate-x-0.5"><ArrowRight :size="18" /></span>
             </a>
-            <a href="#training" class="inline-flex items-center px-7 h-14 rounded-full border border-white/30 hover:border-white/70 hover:bg-white/5 transition-colors text-[17px] font-semibold">Форматы тренировок</a>
+            <a href="#training" class="inline-flex justify-center items-center px-7 h-14 rounded-full border border-white/30 hover:border-white/70 hover:bg-white/5 transition-colors text-[17px] font-semibold">Форматы тренировок</a>
           </div>
           <div class="mt-12 md:mt-16 pt-5 border-t border-white/15 flex items-center justify-between text-sm text-bone/60">
             <span class="inline-flex items-center gap-2"><MapPin :size="16" /> {{ site.city }}, {{ site.address }}</span>
@@ -138,7 +142,7 @@ const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(`Липецк,
       </section>
 
       <!-- тренер -->
-      <section id="coach" class="scroll-mt-20 py-24 md:py-36">
+      <section id="coach" data-nav="#coach" class="scroll-mt-20 py-24 md:py-36">
         <div class="mx-auto max-w-[1320px] px-5 md:px-10 grid lg:grid-cols-[5fr_6fr] gap-12 lg:gap-20 items-center">
           <figure data-reveal class="relative">
             <Photo src="/img/trainer.jpg" alt="Игорь Плаксин" sizes="(min-width:1024px) 45vw, 100vw" class="bw w-full aspect-[4/5] object-cover object-[50%_15%] rounded-[4px]" />
@@ -162,7 +166,7 @@ const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(`Липецк,
       </section>
 
       <!-- принцип тренера -->
-      <section class="relative overflow-hidden border-y border-white/10">
+      <section data-nav="" class="relative overflow-hidden border-y border-white/10">
         <div class="mx-auto max-w-[1320px] px-5 md:px-10 py-20 md:py-28">
           <p class="font-display font-bold uppercase leading-[1] tracking-[-.03em] text-[clamp(34px,6vw,92px)]">
             <span data-reveal class="block">Сначала техника.</span>
@@ -173,23 +177,23 @@ const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(`Липецк,
       </section>
 
       <!-- форматы -->
-      <section id="training" class="scroll-mt-20 py-24 md:py-32 bg-night-2">
+      <section id="training" data-nav="#training" class="scroll-mt-20 py-24 md:py-32 bg-night-2">
         <div class="mx-auto max-w-[1320px] px-5 md:px-10">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <h2 data-reveal class="font-display font-semibold leading-[1.05] tracking-[-.02em] text-[clamp(32px,4.2vw,60px)]">Тренировки</h2>
             <p data-reveal class="max-w-[42ch] text-bone/70 text-lg">{{ nb('Три формата — выберите свой или спросите меня, с чего лучше начать.') }}</p>
           </div>
 
           <div class="mt-14 md:mt-20 space-y-16 md:space-y-24">
-            <article v-for="(f, i) in site.formats" :key="f.title" class="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
-              <div data-reveal class="overflow-hidden rounded-[4px]" :class="i % 2 ? 'md:order-2' : ''">
-                <Photo :src="f.img" :alt="f.title" sizes="(min-width:768px) 50vw, 100vw" class="bw w-full aspect-[4/3] object-cover hover:scale-[1.03] transition-transform duration-700" :style="{ objectPosition: f.pos }" />
+            <article v-for="(f, i) in site.formats" :key="f.title" class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+              <div data-reveal class="overflow-hidden rounded-[4px]" :class="i % 2 ? 'lg:order-2' : ''">
+                <Photo :src="f.img" :alt="f.title" sizes="(min-width:1024px) 50vw, 100vw" class="bw w-full aspect-[4/3] object-cover hover:scale-[1.03] transition-transform duration-700" :style="{ objectPosition: f.pos }" />
               </div>
               <div data-reveal style="--d:100ms">
-                <h3 class="font-display font-semibold text-[clamp(24px,2.6vw,38px)] leading-tight tracking-[-.01em]">{{ f.title }}</h3>
+                <h3 class="font-display font-semibold text-[clamp(24px,2.6vw,38px)] leading-tight tracking-[-.01em]">{{ nb(f.title) }}</h3>
                 <p class="mt-5 text-lg text-bone/75 leading-relaxed max-w-[52ch]">{{ nb(f.text) }}</p>
                 <ul class="mt-6 space-y-2.5">
-                  <li v-for="p in f.points" :key="p" class="flex items-center gap-3 text-bone/90"><span class="h-px w-5 bg-blood" />{{ p }}</li>
+                  <li v-for="p in f.points" :key="p" class="flex items-center gap-3 text-bone/90"><span class="h-px w-5 bg-blood shrink-0" />{{ nb(p) }}</li>
                 </ul>
                 <a :href="site.telegram" class="group mt-8 inline-flex items-center gap-3 min-h-11 font-semibold text-bone border-b border-white/25 hover:border-blood-text transition-colors">Узнать стоимость и записаться <ArrowRight :size="18" class="text-blood-text transition-transform group-hover:translate-x-1" /></a>
               </div>
@@ -199,13 +203,13 @@ const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(`Липецк,
       </section>
 
       <!-- первая тренировка -->
-      <section class="py-24 md:py-32">
+      <section data-nav="" class="py-24 md:py-32">
         <div class="mx-auto max-w-[1320px] px-5 md:px-10">
           <h2 data-reveal class="font-display font-semibold leading-[1.05] tracking-[-.02em] text-[clamp(32px,4.2vw,60px)] max-w-[16ch]">Как проходит первая тренировка</h2>
           <ol class="mt-14 md:mt-20 grid md:grid-cols-3 gap-10 md:gap-12">
             <li v-for="(s, i) in site.steps" :key="s.title" data-reveal :style="`--d:${i * 90}ms`" class="border-t border-white/15 pt-6">
-              <span class="block font-display font-bold text-[clamp(56px,6vw,88px)] leading-none tracking-[-.04em] text-bone/35" aria-hidden="true">0{{ i + 1 }}</span>
-              <h3 class="mt-5 font-display font-semibold text-xl md:text-2xl leading-snug">{{ s.title }}</h3>
+              <span class="block font-display font-bold text-[clamp(44px,6vw,88px)] leading-none tracking-[-.04em] text-bone/35" aria-hidden="true">0{{ i + 1 }}</span>
+              <h3 class="mt-5 font-display font-semibold text-xl md:text-2xl leading-snug md:min-h-[2lh]">{{ nb(s.title) }}</h3>
               <p class="mt-3 text-bone/70 text-lg leading-relaxed max-w-[38ch]">{{ nb(s.text) }}</p>
             </li>
           </ol>
@@ -213,15 +217,15 @@ const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(`Липецк,
       </section>
 
       <!-- фото -->
-      <section class="pb-24 md:pb-32">
+      <section data-nav="" class="pb-24 md:pb-32">
         <div class="mx-auto max-w-[1320px] px-5 md:px-10">
           <div class="flex items-end justify-between gap-6">
             <h2 data-reveal class="font-display font-semibold leading-[1.05] tracking-[-.02em] text-[clamp(32px,4.2vw,60px)]">Зал и ученики</h2>
             <a :href="site.vk" class="hidden sm:inline-flex items-center gap-2 text-bone/70 hover:text-bone transition-colors">Больше во ВКонтакте <ArrowRight :size="18" /></a>
           </div>
-          <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
-            <figure v-for="(g, i) in site.gallery" :key="g.src" data-reveal :style="`--d:${(i % 4) * 70}ms`" class="overflow-hidden rounded-[4px] aspect-[4/5]">
-              <Photo :src="g.src" :alt="g.alt" sizes="(min-width:1024px) 25vw, 50vw" class="bw h-full w-full object-cover transition-transform duration-700 hover:scale-[1.04]" :style="{ objectPosition: g.pos || '50% 35%' }" />
+          <div class="mt-12 grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+            <figure v-for="(g, i) in site.gallery" :key="g.src" data-reveal :style="`--d:${(i % 3) * 70}ms`" class="overflow-hidden rounded-[4px] aspect-[4/5]">
+              <Photo :src="g.src" :alt="g.alt" sizes="(min-width:1024px) 33vw, 50vw" class="bw h-full w-full object-cover transition-transform duration-700 hover:scale-[1.04]" :style="{ objectPosition: g.pos || '50% 35%' }" />
             </figure>
           </div>
           <a :href="site.vk" class="sm:hidden mt-6 inline-flex items-center gap-2 min-h-11 text-bone/70">Больше во ВКонтакте <ArrowRight :size="18" /></a>
@@ -230,13 +234,17 @@ const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(`Липецк,
 
 
       <!-- вопросы -->
-      <section id="faq" class="scroll-mt-20 py-20 md:py-28 bg-night-2">
+      <section id="faq" data-nav="#faq" class="scroll-mt-20 py-20 md:py-28 bg-night-2">
         <div class="mx-auto max-w-[1320px] px-5 md:px-10 grid lg:grid-cols-[5fr_7fr] gap-10 lg:gap-20">
-          <h2 data-reveal class="font-display font-semibold leading-[1.05] tracking-[-.02em] text-[clamp(32px,4.2vw,60px)]">Вопросы</h2>
+          <div class="lg:sticky lg:top-28 self-start">
+            <h2 data-reveal class="font-display font-semibold leading-[1.05] tracking-[-.02em] text-[clamp(32px,4.2vw,60px)]">Вопросы</h2>
+            <p data-reveal style="--d:100ms" class="mt-5 text-lg text-bone/70 max-w-[32ch]">{{ nb('Не нашли ответ? Напишите — отвечу сам.') }}</p>
+            <a data-reveal style="--d:160ms" :href="site.telegram" class="group mt-4 inline-flex items-center gap-3 min-h-11 font-semibold border-b border-white/25 hover:border-blood-text transition-colors"><Send :size="17" class="text-blood-text" /> Написать в Telegram</a>
+          </div>
           <div class="border-t border-white/15">
             <details v-for="f in site.faq" :key="f.q" class="group border-b border-white/15">
               <summary class="flex items-center justify-between gap-6 py-6 cursor-pointer list-none text-lg md:text-xl font-semibold [&::-webkit-details-marker]:hidden">
-                {{ f.q }}
+                {{ nb(f.q) }}
                 <Plus :size="22" class="shrink-0 text-bone/60 transition-transform duration-300 group-open:rotate-45" />
               </summary>
               <p class="pb-7 -mt-1 max-w-[62ch] text-bone/75 text-lg leading-relaxed">{{ nb(f.a) }}</p>
@@ -246,11 +254,11 @@ const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(`Липецк,
       </section>
 
       <!-- запись и контакты -->
-      <section id="contacts" class="scroll-mt-20 relative overflow-hidden">
+      <section id="contacts" data-nav="#contacts" class="scroll-mt-20 relative overflow-hidden">
         <Photo src="/img/competition3.jpg" alt="" class="bw absolute inset-0 h-full w-full object-cover object-[50%_40%] opacity-60" />
         <div class="absolute inset-0 bg-gradient-to-r from-night via-night/85 to-night/30" />
         <div class="absolute inset-0 bg-gradient-to-b from-night via-transparent to-night" />
-        <div class="relative mx-auto max-w-[1320px] px-5 md:px-10 py-28 md:py-40">
+        <div class="relative mx-auto max-w-[1320px] px-5 md:px-10 pt-28 pb-20 md:pt-40 md:pb-28">
           <h2 data-reveal class="font-display font-bold uppercase leading-[.95] tracking-[-.03em] text-[clamp(40px,6.4vw,96px)] max-w-[14ch]">Приходите на&nbsp;первую тренировку</h2>
           <p data-reveal style="--d:100ms" class="mt-6 max-w-[48ch] text-lg md:text-xl text-bone/80">{{ nb('Напишите в Telegram или позвоните — подберу группу и время. Отвечаю сам.') }}</p>
           <div data-reveal style="--d:180ms" class="mt-10 flex flex-wrap gap-3">
@@ -258,7 +266,7 @@ const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(`Липецк,
             <a :href="site.phoneHref" class="inline-flex items-center gap-3 px-7 h-14 rounded-full border border-white/30 hover:border-white/70 hover:bg-white/5 transition-colors text-[17px] font-semibold"><Phone :size="19" /> {{ site.phone }}</a>
           </div>
           <div class="mt-16 pt-8 border-t border-white/15 grid sm:grid-cols-3 gap-8 text-bone/80">
-            <div><p class="text-sm text-mute">Адрес</p><p class="mt-2 text-lg">{{ site.city }}, {{ site.address }}</p><a :href="mapUrl" class="mt-1 inline-flex items-center gap-1.5 min-h-11 text-sm text-bone/70 hover:text-bone underline underline-offset-4 decoration-white/30">Открыть на карте</a></div>
+            <div><p class="text-sm text-mute">Адрес</p><p class="mt-1 min-h-11 flex items-center text-lg">{{ site.city }}, {{ site.address }}</p><a :href="mapUrl" class="inline-flex items-center gap-1.5 min-h-11 text-sm text-bone/70 hover:text-bone underline underline-offset-4 decoration-white/30">Открыть на карте</a></div>
             <div><p class="text-sm text-mute">Telegram</p><a :href="site.telegram" class="mt-1 inline-flex items-center min-h-11 text-lg hover:text-bone">@igor_boxingcoach</a></div>
             <div><p class="text-sm text-mute">ВКонтакте</p><a :href="site.vk" class="mt-1 inline-flex items-center min-h-11 text-lg hover:text-bone">vk.com/igor_plaxin</a></div>
           </div>
@@ -274,7 +282,7 @@ const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(`Липецк,
       </div>
     </Transition>
 
-    <footer class="border-t border-white/10 pb-20 sm:pb-0">
+    <footer class="border-t border-white/10">
       <div class="mx-auto max-w-[1320px] px-5 md:px-10 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-sm text-mute">
         <span>© 2026 Игорь Плаксин, тренер по боксу · Липецк</span>
         <a href="#top" class="inline-flex items-center min-h-11 hover:text-bone">Наверх</a>

@@ -42,11 +42,9 @@ export const site = {
   gallery: [
     { src: '/img/training4.jpg', alt: 'Тренировка в зале', pos: '50% 30%' },
     { src: '/img/competition1.jpg', alt: 'Ученик с наградой на соревнованиях' },
-    { src: '/img/training3.jpg', alt: 'Сборы, общее фото' },
     { src: '/img/competition4.jpg', alt: 'Соревнования' },
     { src: '/img/kids2.jpg', alt: 'Детская группа' },
     { src: '/img/competition2.jpg', alt: 'Тренер и ученик на турнире' },
-    { src: '/img/competition3.jpg', alt: 'Тренер в углу ринга' },
     { src: '/img/kids1.jpg', alt: 'Тренер работает с ребёнком' },
   ],
   faq: [
