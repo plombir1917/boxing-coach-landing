@@ -181,7 +181,7 @@ watch(menu, async (v) => {
             Тренировки<br>по&nbsp;боксу<br>в&nbsp;Липецке
           </h1>
           <p data-reveal style="--d:120ms" class="mt-3 md:mt-4 max-w-[40ch] text-lg md:text-xl text-bone/85 leading-snug">
-            {{ nb('Группы и персональные занятия.') }}
+            {{ nb('Групповые и персональные занятия.') }}
           </p>
           <div data-reveal style="--d:220ms" class="mt-8 flex flex-col sm:flex-row gap-3">
             <a :href="site.telegram" class="group inline-flex justify-center sm:justify-start items-center gap-3 whitespace-nowrap max-[359px]:gap-2 max-[359px]:text-[16px] bg-blood hover:bg-[#ee3229] transition-colors pl-7 pr-5 h-14 rounded-full text-[17px] font-semibold">
