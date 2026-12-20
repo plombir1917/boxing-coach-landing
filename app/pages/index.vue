@@ -27,7 +27,7 @@ useHead({
     { rel: 'icon', type: 'image/png', sizes: '96x96', href: '/favicon-96x96.png' },
     { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
     { rel: 'manifest', href: '/site.webmanifest' },
-    { rel: 'preload', as: 'image', type: 'image/webp', imagesrcset: '/img/w/hero-bg-800.webp 800w, /img/w/hero-bg-1600.webp 1600w', imagesizes: '(min-width:1024px) 64vw, 100vw', fetchpriority: 'high' },
+    { rel: 'preload', as: 'image', type: 'image/webp', imagesrcset: '/img/w/hero-bg-800.webp 800w, /img/w/hero-bg-1600.webp 1600w', imagesizes: '(min-width:1024px) 58vw, 100vw', fetchpriority: 'high' },
   ],
   script: [{
     type: 'application/ld+json',
@@ -108,8 +108,8 @@ const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(`Липецк,
     <main id="top">
       <!-- первый экран -->
       <section class="relative h-[100svh] min-h-[640px] overflow-hidden">
-        <div class="absolute top-0 right-0 w-full h-[66%] lg:h-full lg:w-[64%] overflow-hidden">
-          <Photo src="/img/hero-bg.jpg" alt="Игорь Плаксин на тренировке у груши" eager sizes="(min-width:1024px) 64vw, 100vw" class="hero-zoom bw-hero absolute inset-0 h-full w-full object-cover object-[27%_22%] lg:object-[30%_30%]" />
+        <div class="absolute top-0 right-0 w-full h-[62%] lg:h-full lg:w-[58%] overflow-hidden">
+          <Photo src="/img/hero-bg.jpg" alt="Игорь Плаксин на тренировке у груши" eager sizes="(min-width:1024px) 58vw, 100vw" class="hero-zoom bw-hero absolute inset-0 h-full w-full object-cover object-[27%_22%] lg:object-[30%_30%]" />
           <div class="absolute inset-y-0 left-0 hidden lg:block w-1/2 bg-gradient-to-r from-night to-transparent" />
           <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night to-transparent lg:hidden" />
         </div>
@@ -117,11 +117,11 @@ const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(`Липецк,
         <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-night/70 to-transparent" />
 
         <div class="relative h-full mx-auto max-w-[1320px] px-5 md:px-10 flex flex-col justify-end pb-10 md:pb-14">
-          <h1 data-reveal class="font-display font-bold uppercase leading-[.95] tracking-[-.03em] text-[clamp(44px,6.6vw,104px)] max-w-[11ch]">
+          <h1 data-reveal class="font-display font-bold uppercase leading-[.95] tracking-[-.03em] text-[clamp(40px,5.6vw,92px)] max-w-[11ch]">
             Бокс<br>в&nbsp;Липецке
           </h1>
           <p data-reveal style="--d:120ms" class="mt-6 max-w-[40ch] text-lg md:text-xl text-bone/85 leading-relaxed">
-            {{ nb('Тренер Игорь Плаксин. Персональные тренировки, группы для взрослых и детей — от первой стойки до выхода на ринг.') }}
+            {{ nb('Тренер Игорь Плаксин. Группы и персональные тренировки.') }}
           </p>
           <div data-reveal style="--d:220ms" class="mt-8 flex flex-wrap gap-3">
             <a :href="site.telegram" class="group inline-flex items-center gap-3 bg-blood hover:bg-[#ee3229] transition-colors pl-7 pr-5 h-14 rounded-full text-[17px] font-semibold">
