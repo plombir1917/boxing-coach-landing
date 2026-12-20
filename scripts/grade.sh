@@ -1,22 +1,22 @@
 #!/bin/sh
-# Единая цветокоррекция фото: photos-src/*.jpg → public/img/*.jpg + WebP 800/1600 в public/img/w/.
+# Единая цветокоррекция фото: photos-src/*.jpg → public/img/*.jpg + WebP 800/1200/1600 в public/img/w/.
 # Насыщенность приводится к одному уровню, поверх — тёплое тонирование (тени в коричневый,
 # света в кремовый) и мягкий контраст. Ч/б исходники получают тот же тёплый тон.
 set -e
 cd "$(dirname "$0")/.."
-TARGET=${TARGET:-11}
+TARGET=${TARGET:-8}
 YT=${YT:-100}   # целевая средняя яркость 0–255
 mkdir -p public/img/w
 for src in photos-src/*.jpg; do
   b=$(basename "$src" .jpg)
   sat=$(ffmpeg -v error -i "$src" -vf "scale=400:-2,signalstats,metadata=print:key=lavfi.signalstats.SATAVG:file=-" -f null - | grep SATAVG | cut -d= -f2)
   y=$(ffmpeg -v error -i "$src" -vf "scale=400:-2,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-" -f null - | grep YAVG | cut -d= -f2)
-  k=$(python3 -c "s=float('$sat');print(1.0 if s<4 else max(.30,min(1.0,$TARGET/s)))")
+  k=$(python3 -c "s=float('$sat');print(1.0 if s<4 else max(.30,min(.8,$TARGET/s)))")
   br=$(python3 -c "print(round(max(-.12,min(.12,($YT-float('$y'))/255*.6)),3))")
   vf="eq=saturation=$k:contrast=1.05:brightness=$br,colorbalance=rs=.10:gs=.03:bs=-.08:rm=.05:gm=.01:bm=-.05:rh=.02:bh=-.04,curves=all='0/0.02 0.25/0.22 0.75/0.74 1/0.90'"
   ffmpeg -v error -y -i "$src" -vf "$vf" -q:v 3 "public/img/$b.jpg"
-  for w in 800 1600; do
-    ffmpeg -v error -y -i "public/img/$b.jpg" -vf "scale='min($w,iw)':-2" -c:v libwebp -quality 80 "public/img/w/$b-$w.webp"
+  for w in 800 1200 1600; do
+    ffmpeg -v error -y -i "public/img/$b.jpg" -vf "scale='min($w,iw)':-2" -c:v libwebp -preset photo -quality 74 "public/img/w/$b-$w.webp"
   done
   echo "$b sat=$sat k=$k y=$y br=$br"
 done

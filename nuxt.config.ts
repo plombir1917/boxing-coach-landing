@@ -8,13 +8,14 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   modules: ['@nuxt/fonts'],
   runtimeConfig: { public: { siteUrl } },
+  experimental: { payloadExtraction: false },
   nitro: { prerender: { routes: ['/robots.txt', '/sitemap.xml'] } },
   css: ['~/assets/css/main.css'],
   vite: { plugins: [tailwindcss()] },
   fonts: {
     families: [
       { name: 'Unbounded', weights: [600, 700], subsets: ['cyrillic', 'latin'], preload: true },
-      { name: 'Manrope', weights: [400, 500, 600, 700], subsets: ['cyrillic', 'latin'] },
+      { name: 'Manrope', weights: [400, 600, 700], subsets: ['cyrillic', 'latin'] },
     ],
   },
   app: {
