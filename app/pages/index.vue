@@ -150,7 +150,6 @@ watch(menu, async (v) => {
               Записаться на тренировку
               <span class="size-8 rounded-full bg-white/15 grid place-items-center transition-transform group-hover:translate-x-0.5 max-[359px]:hidden"><ArrowRight :size="18" /></span>
             </a>
-            <a href="#training" class="inline-flex justify-center items-center px-7 h-14 rounded-full border border-white/30 hover:border-white/70 hover:bg-white/5 transition-colors text-[17px] font-semibold">Форматы тренировок</a>
           </div>
           <div class="mt-7 md:mt-16 pt-4 md:pt-5 border-t border-white/15 flex items-center justify-between text-sm text-bone/60">
             <span class="inline-flex items-center gap-2"><MapPin :size="16" /> {{ site.city }}, {{ site.address }}</span>
