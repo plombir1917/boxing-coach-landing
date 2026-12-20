@@ -70,14 +70,17 @@ const layers = ref<HTMLElement | null>(null)
 function pointerParallax() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
   let tx = 0, ty = 0, x = 0, y = 0, t0 = performance.now(), raf = 0
-  const onMove = (e: PointerEvent) => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1 }
+  // без мыши (телефон) курсора нет — слои заметнее плывут сами
+  const touch = matchMedia('(hover: none)').matches
+  const amp = touch ? 1.7 : .6, sp = touch ? 1.5 : 1
+  const onMove = (e: PointerEvent) => { if (e.pointerType !== 'mouse') return; tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1 }
   addEventListener('pointermove', onMove, { passive: true })
   const tick = (now: number) => {
     raf = requestAnimationFrame(tick)
     const el = layers.value; if (!el) return
     const idle = (now - t0) / 1000
     const sy = Math.min(1, (scroller ? scroller.scrollTop : scrollY) / innerHeight)
-    const gx = tx + Math.sin(idle * .35) * .6, gy = ty + Math.cos(idle * .27) * .5 + sy * 1.6
+    const gx = tx + Math.sin(idle * .35 * sp) * amp, gy = ty + Math.cos(idle * .27 * sp) * amp * .8 + sy * 1.6
     x += (gx - x) * .045; y += (gy - y) * .045
     el.style.setProperty('--px', x.toFixed(4)); el.style.setProperty('--py', y.toFixed(4))
   }
