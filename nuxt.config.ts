@@ -1,9 +1,7 @@
 import tailwindcss from '@tailwindcss/vite'
 
-// Адрес сайта: задаётся NUXT_PUBLIC_SITE_URL, когда будет домен. На Vercel без него берётся
-// основной адрес проекта (*.vercel.app).
-const siteUrl = process.env.NUXT_PUBLIC_SITE_URL
-  || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000')
+// Адрес сайта. Когда будет домен — поменять здесь (или задать NUXT_PUBLIC_SITE_URL при сборке).
+const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://boxing-plaksin.vercel.app'
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',

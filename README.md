@@ -18,8 +18,8 @@ npm run generate   # статический сайт в .output/public
 
 ## Домен
 
-Адрес сайта задаётся переменной `NUXT_PUBLIC_SITE_URL` (например `https://igor-plaxin.ru`) в настройках
-проекта Vercel. Пока её нет, берётся адрес `*.vercel.app`. От неё зависят canonical, превью, robots.txt и sitemap.xml.
+Адрес сайта — `siteUrl` в `nuxt.config.ts` (сейчас https://boxing-plaksin.vercel.app). Когда будет домен,
+поменять его там. От него зависят canonical, превью, robots.txt и sitemap.xml.
 
 ## Выкладка
 
