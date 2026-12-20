@@ -31,7 +31,7 @@ useHead({
     { rel: 'manifest', href: '/site.webmanifest' },
     ...['hero-back', 'hero-fg'].map(n => ({ rel: 'preload', as: 'image', type: 'image/webp', imagesrcset: `/img/w/${n}-800.webp 800w, /img/w/${n}-1200.webp 1200w, /img/w/${n}-1600.webp 1428w`, imagesizes: '(min-width:1024px) max(58vw, 130vh), max(100vw, 86vh)', fetchpriority: 'high' })),
   ],
-  script: [{
+  script: [{ innerHTML: "window.__coachV=new URLSearchParams(location.search).get('coach')", tagPosition: 'head' }, {
     type: 'application/ld+json',
     innerHTML: JSON.stringify({
       '@context': 'https://schema.org',
@@ -66,6 +66,7 @@ const root = ref<HTMLElement | null>(null)
 const heroSizes = '(min-width:1024px) max(58vw, 130vh), max(100vw, 86vh)'
 const lw = (n: string) => `/img/w/${n}-800.webp 800w, /img/w/${n}-1200.webp 1200w, /img/w/${n}-1600.webp 1428w`
 const layers = ref<HTMLElement | null>(null)
+const coachV = ref<'c' | 'd'>('c')
 // первый экран: слои плавно следуют за курсором, на телефоне — за прокруткой; в покое медленно плывут сами
 function pointerParallax() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -89,6 +90,8 @@ function pointerParallax() {
 }
 let scroller: HTMLElement | null = null
 onMounted(() => {
+  // параметр читается скриптом в head: при гидратации адрес на миг теряет ?query
+  if ((window as unknown as { __coachV?: string | null }).__coachV === 'd') coachV.value = 'd'
   nextTick(pointerParallax)
   // Встроенный браузер Telegram рисует свою полупрозрачную панель над страницей, и прокрученный
   // контент виден над шапкой. Там прокручиваем не окно, а корневой блок — под панелью остаётся фон.
@@ -193,11 +196,16 @@ watch(menu, async (v) => {
       <section id="coach" data-nav="#coach" class="scroll-mt-20 py-24 md:py-32">
         <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 grid md:grid-cols-[5fr_6fr] gap-12 md:gap-10 lg:gap-20 items-center">
           <figure data-reveal class="relative">
-            <!-- тренер без фона (scripts/trainer.sh) на тёплом свечении, низ растворяется в фоне -->
-            <div class="relative aspect-[4/5] overflow-hidden">
-              <div class="absolute inset-0 bg-[radial-gradient(52%_44%_at_50%_38%,rgba(255,168,96,.30),rgba(215,38,30,.07)_55%,transparent_78%)]" aria-hidden="true" />
+            <!-- тренер без фона (scripts/trainer.sh). Варианты для выбора (?coach=c|d):
+                 c — тёмная плашка, голова выходит над её краем; d — размытый зал за спиной -->
+            <div class="relative aspect-[4/5]">
+              <div v-if="coachV === 'c'" class="absolute inset-x-0 bottom-0 top-[24%] rounded-[6px] border border-white/[.06] bg-gradient-to-b from-[#1d1c1e] to-[#141315]" aria-hidden="true" />
+              <div v-else class="absolute inset-0 rounded-[6px] overflow-hidden" aria-hidden="true">
+                <img src="/img/w/coach-bg.webp" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-b from-night/10 via-night/20 to-night/85" />
+              </div>
               <img src="/img/trainer-cut.png" srcset="/img/w/trainer-cut-800.webp 800w, /img/w/trainer-cut-1200.webp 1024w" sizes="(min-width:1320px) 560px, (min-width:768px) 42vw, calc(100vw - 40px)" alt="Игорь Плаксин" loading="lazy" decoding="async"
-                class="absolute bottom-0 left-1/2 -translate-x-1/2 h-[99%] w-auto max-w-none [mask-image:linear-gradient(to_bottom,black_74%,transparent_99%)]">
+                class="absolute bottom-0 left-1/2 -translate-x-1/2 w-auto max-w-none" :class="coachV === 'c' ? 'h-full rounded-b-[6px]' : 'h-[96%] [mask-image:linear-gradient(to_bottom,black_82%,transparent)]'">
             </div>
           </figure>
           <div>
