@@ -1,7 +1,7 @@
 import tailwindcss from '@tailwindcss/vite'
 
 // Адрес сайта. Когда будет домен — поменять здесь (или задать NUXT_PUBLIC_SITE_URL при сборке).
-const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://boxing-plaksin.vercel.app'
+const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://boxing-plaxin.vercel.app'
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',

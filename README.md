@@ -18,7 +18,7 @@ npm run generate   # статический сайт в .output/public
 
 ## Домен
 
-Адрес сайта — `siteUrl` в `nuxt.config.ts` (сейчас https://boxing-plaksin.vercel.app). Когда будет домен,
+Адрес сайта — `siteUrl` в `nuxt.config.ts` (сейчас https://boxing-plaxin.vercel.app). Когда будет домен,
 поменять его там. От него зависят canonical, превью, robots.txt и sitemap.xml.
 
 ## Выкладка
