@@ -193,7 +193,12 @@ watch(menu, async (v) => {
       <section id="coach" data-nav="#coach" class="scroll-mt-20 py-24 md:py-32">
         <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 grid md:grid-cols-[5fr_6fr] gap-12 md:gap-10 lg:gap-20 items-center">
           <figure data-reveal class="relative">
-            <Photo src="/img/trainer.jpg" alt="Игорь Плаксин" sizes="(min-width:1320px) 560px, (min-width:768px) 42vw, calc(100vw - 40px)" class="bw w-full aspect-[4/5] object-cover object-[50%_15%] rounded-[4px]" />
+            <!-- тренер без фона (scripts/trainer.sh) на тёплом свечении, низ растворяется в фоне -->
+            <div class="relative aspect-[4/5] overflow-hidden">
+              <div class="absolute inset-0 bg-[radial-gradient(52%_44%_at_50%_38%,rgba(255,168,96,.30),rgba(215,38,30,.07)_55%,transparent_78%)]" aria-hidden="true" />
+              <img src="/img/trainer-cut.png" srcset="/img/w/trainer-cut-800.webp 800w, /img/w/trainer-cut-1200.webp 1024w" sizes="(min-width:1320px) 560px, (min-width:768px) 42vw, calc(100vw - 40px)" alt="Игорь Плаксин" loading="lazy" decoding="async"
+                class="absolute bottom-0 left-1/2 -translate-x-1/2 h-[99%] w-auto max-w-none [mask-image:linear-gradient(to_bottom,black_74%,transparent_99%)]">
+            </div>
           </figure>
           <div>
             <h2 data-reveal class="font-display font-semibold leading-[1.05] tracking-[-.02em] text-[clamp(32px,4.2vw,60px)]">
