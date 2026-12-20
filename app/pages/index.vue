@@ -132,7 +132,7 @@ watch(menu, async (v) => {
           <Photo src="/img/hero-bg.jpg" alt="Игорь Плаксин на тренировке у груши" eager sizes="(min-width:1024px) 58vw, 100vw" class="hero-zoom bw-hero absolute inset-0 h-full w-full object-cover object-[27%_22%] lg:object-[30%_30%]" />
           <div class="absolute inset-y-0 left-0 hidden lg:block w-1/2 bg-gradient-to-r from-night to-transparent" />
           <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night to-transparent lg:hidden" />
-          <div class="grain absolute inset-0 pointer-events-none" aria-hidden="true" />
+          <div class="grain absolute inset-0 pointer-events-none [mask-image:linear-gradient(to_bottom,black_55%,transparent)] lg:[mask-image:linear-gradient(to_right,transparent,black_45%)]" aria-hidden="true" />
         </div>
         <div class="absolute inset-0 bg-gradient-to-t from-night via-night/55 via-35% to-night/0 lg:via-night/10" />
         <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-night/70 to-transparent" />
@@ -141,7 +141,7 @@ watch(menu, async (v) => {
           <h1 data-reveal class="font-display font-bold uppercase leading-[.95] tracking-[-.03em] text-[clamp(40px,8vw,72px)] lg:text-[clamp(56px,5.6vw,112px)] max-w-[11ch]">
             Бокс<br>в&nbsp;Липецке
           </h1>
-          <p data-reveal style="--d:120ms" class="mt-6 max-w-[40ch] text-lg md:text-xl text-bone/85 leading-relaxed">
+          <p data-reveal style="--d:120ms" class="mt-3 md:mt-4 max-w-[40ch] text-lg md:text-xl text-bone/85 leading-snug">
             {{ nb('Тренер Игорь Плаксин. Группы и персональные тренировки.') }}
           </p>
           <div data-reveal style="--d:220ms" class="mt-8 flex flex-col sm:flex-row gap-3">
