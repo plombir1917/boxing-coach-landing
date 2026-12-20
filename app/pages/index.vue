@@ -63,8 +63,13 @@ const pastHero = ref(false)
 const atContacts = ref(false)
 const active = ref('')
 const root = ref<HTMLElement | null>(null)
+// вариант анимации первого экрана: ?fx=light|dust|beam|zoom (для выбора владельцем)
+const FX = ['light', 'dust', 'beam', 'zoom'] as const
+const fx = ref<(typeof FX)[number]>('light')
 let scroller: HTMLElement | null = null
 onMounted(() => {
+  const q = new URLSearchParams(location.search).get('fx') as (typeof FX)[number] | null
+  if (q && FX.includes(q)) fx.value = q
   // Встроенный браузер Telegram рисует свою полупрозрачную панель над страницей, и прокрученный
   // контент виден над шапкой. Там прокручиваем не окно, а корневой блок — под панелью остаётся фон.
   const w = window as unknown as { TelegramWebviewProxy?: unknown, TelegramWebview?: unknown }
@@ -127,13 +132,17 @@ watch(menu, async (v) => {
 
     <main id="top">
       <!-- первый экран -->
-      <section data-nav="" class="relative h-[100svh] min-h-[560px] [@media(max-height:500px)]:min-h-[460px] overflow-hidden">
+      <section data-nav="" :class="`fx-${fx}`" class="relative h-[100svh] min-h-[560px] [@media(max-height:500px)]:min-h-[460px] overflow-hidden">
         <div class="absolute top-0 right-0 w-full h-[66%] lg:h-full lg:w-[58%] [@media(max-height:500px)_and_(orientation:landscape)]:h-full [@media(max-height:500px)_and_(orientation:landscape)]:w-[55%] overflow-hidden">
-          <Photo src="/img/hero-bg.jpg" alt="Игорь Плаксин на тренировке у груши" eager sizes="(min-width:1024px) max(58vw, 130vh), max(100vw, 86vh)" class="hero-zoom bw-hero absolute inset-0 h-full w-full object-cover will-change-transform object-[27%_22%] lg:object-[30%_30%]" />
+          <div class="hero-media absolute inset-0">
+            <Photo src="/img/hero-bg.jpg" alt="Игорь Плаксин на тренировке у груши" eager sizes="(min-width:1024px) max(58vw, 130vh), max(100vw, 86vh)" class="hero-zoom bw-hero absolute inset-0 h-full w-full object-cover object-[27%_22%] lg:object-[30%_30%]" />
+          </div>
           <div class="absolute inset-y-0 left-0 hidden lg:block [@media(max-height:500px)_and_(orientation:landscape)]:block w-1/2 bg-gradient-to-r from-night to-transparent" />
           <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night to-transparent lg:hidden" />
           <div class="hero-glow absolute inset-0 pointer-events-none" aria-hidden="true" />
-          <div class="grain grain-move absolute -inset-8 pointer-events-none [mask-image:linear-gradient(to_bottom,black_55%,transparent)] lg:[mask-image:linear-gradient(to_right,transparent,black_45%)]" aria-hidden="true" />
+          <div class="hero-beam absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true"><span /></div>
+          <ClientOnly><HeroDust v-if="fx === 'dust'" /></ClientOnly>
+          <div class="grain absolute -inset-8 pointer-events-none [mask-image:linear-gradient(to_bottom,black_55%,transparent)] lg:[mask-image:linear-gradient(to_right,transparent,black_45%)]" aria-hidden="true" />
         </div>
         <div class="absolute inset-0 bg-gradient-to-t from-night via-night/55 via-35% to-night/0 lg:via-night/10" />
         <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-night/70 to-transparent" />
