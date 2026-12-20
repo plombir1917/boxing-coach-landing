@@ -176,10 +176,7 @@ const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(`Липецк,
                 <ul class="mt-6 space-y-2.5">
                   <li v-for="p in f.points" :key="p" class="flex items-center gap-3 text-bone/90"><span class="h-px w-5 bg-blood" />{{ p }}</li>
                 </ul>
-                <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-                  <span class="text-mute">{{ f.price }}</span>
-                  <a :href="site.telegram" class="inline-flex items-center gap-2 font-semibold hover:text-blood-text transition-colors">Записаться <ArrowRight :size="18" /></a>
-                </div>
+                <a :href="site.telegram" class="mt-8 inline-flex items-center gap-3 px-6 h-12 rounded-full border border-white/30 hover:border-white/70 hover:bg-white/5 transition-colors font-semibold">Узнать стоимость и записаться <ArrowRight :size="18" /></a>
               </div>
             </article>
           </div>
