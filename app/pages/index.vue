@@ -31,7 +31,7 @@ useHead({
     { rel: 'manifest', href: '/site.webmanifest' },
     { rel: 'preload', as: 'image', type: 'image/webp', imagesrcset: '/img/w/hero-bg-800.webp 800w, /img/w/hero-bg-1200.webp 1200w, /img/w/hero-bg-1600.webp 1600w', imagesizes: '(min-width:1024px) max(58vw, 130vh), max(100vw, 86vh)', fetchpriority: 'high' },
   ],
-  script: [{
+  script: [{ innerHTML: "window.__heroFx=new URLSearchParams(location.search).get('fx')", tagPosition: 'head' }, {
     type: 'application/ld+json',
     innerHTML: JSON.stringify({
       '@context': 'https://schema.org',
@@ -64,12 +64,36 @@ const atContacts = ref(false)
 const active = ref('')
 const root = ref<HTMLElement | null>(null)
 // вариант анимации первого экрана: ?fx=light|dust|beam|zoom (для выбора владельцем)
-const FX = ['light', 'dust', 'beam', 'zoom'] as const
+const FX = ['light', 'dust', 'beam', 'zoom', 'depth', 'pointer', 'behind'] as const
 const fx = ref<(typeof FX)[number]>('light')
+const depth = computed(() => ['depth', 'pointer', 'behind'].includes(fx.value))
+const heroSizes = '(min-width:1024px) max(58vw, 130vh), max(100vw, 86vh)'
+const lw = (n: string) => `/img/w/${n}-800.webp 800w, /img/w/${n}-1200.webp 1200w, /img/w/${n}-1600.webp 1428w`
+const layers = ref<HTMLElement | null>(null)
+// pointer: слои плавно следуют за курсором, на телефоне — за прокруткой; в покое медленно плывут сами
+function pointerParallax() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  let tx = 0, ty = 0, x = 0, y = 0, t0 = performance.now(), raf = 0
+  const onMove = (e: PointerEvent) => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1 }
+  addEventListener('pointermove', onMove, { passive: true })
+  const tick = (now: number) => {
+    raf = requestAnimationFrame(tick)
+    const el = layers.value; if (!el) return
+    const idle = (now - t0) / 1000
+    const sy = Math.min(1, (scroller ? scroller.scrollTop : scrollY) / innerHeight)
+    const gx = tx + Math.sin(idle * .35) * .6, gy = ty + Math.cos(idle * .27) * .5 + sy * 1.6
+    x += (gx - x) * .045; y += (gy - y) * .045
+    el.style.setProperty('--px', x.toFixed(4)); el.style.setProperty('--py', y.toFixed(4))
+  }
+  raf = requestAnimationFrame(tick)
+  onBeforeUnmount(() => { cancelAnimationFrame(raf); removeEventListener('pointermove', onMove) })
+}
 let scroller: HTMLElement | null = null
 onMounted(() => {
-  const q = new URLSearchParams(location.search).get('fx') as (typeof FX)[number] | null
+  // параметр читается до запуска Nuxt (скрипт в head): при гидратации адрес на миг теряет ?query
+  const q = (window as unknown as { __heroFx?: string | null }).__heroFx as (typeof FX)[number] | null
   if (q && FX.includes(q)) fx.value = q
+  if (fx.value === 'pointer') nextTick(pointerParallax)
   // Встроенный браузер Telegram рисует свою полупрозрачную панель над страницей, и прокрученный
   // контент виден над шапкой. Там прокручиваем не окно, а корневой блок — под панелью остаётся фон.
   const w = window as unknown as { TelegramWebviewProxy?: unknown, TelegramWebview?: unknown }
@@ -134,7 +158,12 @@ watch(menu, async (v) => {
       <!-- первый экран -->
       <section data-nav="" :class="`fx-${fx}`" class="relative h-[100svh] min-h-[560px] [@media(max-height:500px)]:min-h-[460px] overflow-hidden">
         <div class="absolute top-0 right-0 w-full h-[66%] lg:h-full lg:w-[58%] [@media(max-height:500px)_and_(orientation:landscape)]:h-full [@media(max-height:500px)_and_(orientation:landscape)]:w-[55%] overflow-hidden">
-          <div class="hero-media absolute inset-0">
+          <div v-if="depth" ref="layers" class="hero-zoom absolute inset-0">
+            <img :srcset="lw('hero-back')" :sizes="heroSizes" src="/img/hero-back.jpg" alt="" class="layer layer-back bw-hero" fetchpriority="high">
+            <div v-if="fx === 'behind'" class="hero-word" aria-hidden="true"><span>ПЛАКСИН</span></div>
+            <img :srcset="lw('hero-fg')" :sizes="heroSizes" src="/img/hero-fg.png" alt="Игорь Плаксин на тренировке у груши" class="layer layer-fg bw-hero">
+          </div>
+          <div v-else class="hero-media absolute inset-0">
             <Photo src="/img/hero-bg.jpg" alt="Игорь Плаксин на тренировке у груши" eager sizes="(min-width:1024px) max(58vw, 130vh), max(100vw, 86vh)" class="hero-zoom bw-hero absolute inset-0 h-full w-full object-cover object-[27%_22%] lg:object-[30%_30%]" />
           </div>
           <div class="absolute inset-y-0 left-0 hidden lg:block [@media(max-height:500px)_and_(orientation:landscape)]:block w-1/2 bg-gradient-to-r from-night to-transparent" />
