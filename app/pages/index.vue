@@ -79,8 +79,8 @@ const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(`Липецк,
     <a href="#coach" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-bone focus:text-night focus:px-4 focus:py-2 focus:rounded-full">К содержимому</a>
     <!-- шапка -->
     <header
-      class="fixed inset-x-0 top-0 z-40 transition-colors duration-300"
-      :class="menu ? 'bg-night border-b border-white/10' : scrolled ? 'bg-night/95 backdrop-blur border-b border-white/10' : 'bg-transparent border-b border-transparent'"
+      class="fixed inset-x-0 top-0 z-40 pt-[env(safe-area-inset-top)] transition-colors duration-300 before:absolute before:inset-x-0 before:bottom-full before:h-[200px] before:transition-colors before:duration-300"
+      :class="menu || scrolled ? 'bg-night border-b border-white/10 before:bg-night' : 'bg-transparent border-b border-transparent before:bg-transparent'"
     >
       <div class="mx-auto max-w-[1320px] h-16 md:h-20 px-5 md:px-10 flex items-center justify-between gap-6">
         <a href="#top" class="leading-tight py-1.5">
