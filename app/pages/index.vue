@@ -132,10 +132,10 @@ const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(`Липецк,
             </h2>
             <div data-reveal style="--d:100ms" class="mt-8 space-y-5 text-lg text-bone/80 leading-relaxed max-w-[58ch]">
               <p>Я тренирую больше пяти лет: взрослых, которые пришли с нуля, и ребят, которые выходят на ринг и привозят медали с турниров.</p>
-              <p>Ставлю технику по классической школе: стойка, передвижение, удар — и только потом скорость и сила. Группы маленькие, поэтому я вижу каждого и поправляю на каждой тренировке.</p>
+              <p>Ставлю технику по классической школе: стойка, передвижение, удар — и только потом скорость и сила. На каждой тренировке я смотрю за каждым и поправляю ошибки.</p>
               <p>Бокс учит держать удар не только в ринге. Дисциплина, спокойствие и уверенность приходят вместе с техникой.</p>
             </div>
-            <dl data-reveal style="--d:180ms" class="mt-12 grid grid-cols-3 gap-6 border-t border-white/10 pt-8">
+            <dl data-reveal style="--d:180ms" class="mt-12 grid grid-cols-2 max-w-md gap-6 border-t border-white/10 pt-8">
               <div v-for="f in site.facts" :key="f.label">
                 <dt class="font-display font-semibold text-[clamp(30px,3.4vw,48px)] leading-none">{{ f.value }}</dt>
                 <dd class="mt-3 text-sm text-mute leading-snug">{{ f.label }}</dd>
