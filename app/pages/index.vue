@@ -62,9 +62,19 @@ const menu = ref(false)
 const pastHero = ref(false)
 const atContacts = ref(false)
 const active = ref('')
+const root = ref<HTMLElement | null>(null)
+let scroller: HTMLElement | null = null
 onMounted(() => {
-  const on = () => { scrolled.value = window.scrollY > 40; pastHero.value = window.scrollY > window.innerHeight * 0.8 }
-  on(); window.addEventListener('scroll', on, { passive: true })
+  // Встроенный браузер Telegram рисует свою полупрозрачную панель над страницей, и прокрученный
+  // контент виден над шапкой. Там прокручиваем не окно, а корневой блок — под панелью остаётся фон.
+  const w = window as unknown as { TelegramWebviewProxy?: unknown, TelegramWebview?: unknown }
+  if (w.TelegramWebviewProxy || w.TelegramWebview || /Telegram/i.test(navigator.userAgent)) {
+    document.documentElement.classList.add('tg')
+    scroller = root.value ?? null
+  }
+  const y = () => scroller ? scroller.scrollTop : window.scrollY
+  const on = () => { scrolled.value = y() > 40; pastHero.value = y() > window.innerHeight * 0.8 }
+  on(); (scroller ?? window).addEventListener('scroll', on, { passive: true })
   // липкая кнопка прячется у контактов, где свои кнопки
   const contacts = document.getElementById('contacts')
   if (contacts) new IntersectionObserver(([e]) => { atContacts.value = !!e?.isIntersecting }, { rootMargin: '0px 0px -20% 0px' }).observe(contacts)
@@ -75,14 +85,14 @@ onMounted(() => {
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.value = false })
 })
 watch(menu, async (v) => {
-  document.documentElement.style.overflow = v ? 'hidden' : ''
+  ;(scroller ?? document.documentElement).style.overflow = v ? 'hidden' : ''
   for (const el of document.querySelectorAll('main, footer')) (el as HTMLElement).inert = v
   if (v) { await nextTick(); document.querySelector<HTMLElement>('#mnav a')?.focus() }
 })
 </script>
 
 <template>
-  <div class="bg-night text-bone font-body antialiased selection:bg-blood selection:text-white">
+  <div ref="root" class="page bg-night text-bone font-body antialiased selection:bg-blood selection:text-white">
     <a href="#coach" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-bone focus:text-night focus:px-4 focus:py-2 focus:rounded-full">К содержимому</a>
     <!-- шапка -->
     <header
