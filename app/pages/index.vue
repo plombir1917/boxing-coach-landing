@@ -49,7 +49,6 @@ useReveal()
 const nav = [
   { href: '#coach', label: 'Тренер' },
   { href: '#training', label: 'Тренировки' },
-  { href: '#schedule', label: 'Расписание' },
   { href: '#faq', label: 'Вопросы' },
   { href: '#contacts', label: 'Контакты' },
 ]
@@ -87,7 +86,7 @@ const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(`Липецк,
       </div>
       <nav v-if="menu" class="lg:hidden px-5 pb-6 flex flex-col text-lg">
         <a v-for="n in nav" :key="n.href" :href="n.href" class="py-3 border-b border-white/10" @click="menu = false">{{ n.label }}</a>
-        <a :href="site.telegram" class="mt-5 inline-flex justify-center items-center bg-blood px-5 h-12 rounded-full font-semibold">Записаться на пробную</a>
+        <a :href="site.telegram" class="mt-5 inline-flex justify-center items-center bg-blood px-5 h-12 rounded-full font-semibold">Записаться на тренировку</a>
       </nav>
     </header>
 
@@ -108,7 +107,7 @@ const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(`Липецк,
           </p>
           <div data-reveal style="--d:220ms" class="mt-8 flex flex-wrap gap-3">
             <a :href="site.telegram" class="group inline-flex items-center gap-3 bg-blood hover:bg-[#ee3229] transition-colors pl-7 pr-5 h-14 rounded-full text-[17px] font-semibold">
-              Записаться на пробную
+              Записаться на тренировку
               <span class="size-8 rounded-full bg-white/15 grid place-items-center transition-transform group-hover:translate-x-0.5"><ArrowRight :size="18" /></span>
             </a>
             <a href="#training" class="inline-flex items-center px-7 h-14 rounded-full border border-white/30 hover:border-white/70 hover:bg-white/5 transition-colors text-[17px] font-semibold">Форматы тренировок</a>
@@ -212,23 +211,6 @@ const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(`Липецк,
         </div>
       </section>
 
-      <!-- расписание -->
-      <section id="schedule" class="scroll-mt-20 py-24 md:py-32 bg-night-2">
-        <div class="mx-auto max-w-[1320px] px-5 md:px-10 grid lg:grid-cols-[1fr_2fr] gap-12">
-          <div>
-            <h2 data-reveal class="font-display font-semibold leading-[1.05] tracking-[-.02em] text-[clamp(32px,4.2vw,60px)]">Расписание</h2>
-            <p data-reveal class="mt-5 text-bone/70 text-lg max-w-[34ch]">Не подходит время? Персональные тренировки — в любой день по договорённости.</p>
-            <p class="mt-4 inline-block text-xs uppercase tracking-wider text-blood-text border border-blood-text/50 rounded-full px-3 py-1">пример расписания</p>
-          </div>
-          <div data-reveal class="border-t border-white/15">
-            <div v-for="r in site.schedule" :key="r.day + r.group" class="grid grid-cols-[1fr_auto] sm:grid-cols-[1.1fr_1fr_1fr] items-baseline gap-x-6 gap-y-1 py-6 border-b border-white/15">
-              <span class="font-display font-semibold text-lg md:text-2xl">{{ r.day }}</span>
-              <span class="text-bone/80 md:text-lg tabular-nums sm:order-none order-3 col-span-2 sm:col-span-1">{{ r.time }}</span>
-              <span class="text-right text-mute md:text-lg">{{ r.group }}</span>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <!-- вопросы -->
       <section id="faq" class="scroll-mt-20 py-24 md:py-32">
@@ -269,7 +251,7 @@ const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(`Липецк,
     <!-- кнопка записи на телефоне после первого экрана -->
     <Transition enter-from-class="translate-y-full" leave-to-class="translate-y-full" enter-active-class="transition-transform duration-300" leave-active-class="transition-transform duration-300">
       <div v-if="pastHero" class="sm:hidden fixed inset-x-0 bottom-0 z-40 p-3 bg-night/95 border-t border-white/10">
-        <a :href="site.telegram" class="flex justify-center items-center gap-2 bg-blood h-12 rounded-full font-semibold">Записаться на пробную</a>
+        <a :href="site.telegram" class="flex justify-center items-center gap-2 bg-blood h-12 rounded-full font-semibold">Записаться на тренировку</a>
       </div>
     </Transition>
 
