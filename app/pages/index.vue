@@ -2,7 +2,7 @@
 import { ArrowRight, ArrowDown, Phone, Send, MapPin, Plus, Menu, X } from 'lucide-vue-next'
 import { site } from '~/data/site'
 
-const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(`Липецк, ${site.address}`)}`
+const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(site.mapQuery)}`
 const siteUrl = useRuntimeConfig().public.siteUrl as string
 const title = 'Игорь Плаксин — тренер по боксу в Липецке'
 const description = 'Бокс в Липецке: персональные тренировки, группы для взрослых и детей. Тренер Игорь Плаксин. Запишитесь на пробную тренировку.'

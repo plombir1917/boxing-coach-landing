@@ -2,7 +2,9 @@
 export const site = {
   coach: 'Игорь Плаксин',
   city: 'Липецк',
-  address: 'ул. Звёздная, зал бокса', // уточнить: школа № 50
+  address: 'ул. Звёздная, зал бокса',
+  // Зал — в школе № 50. На странице это не пишем (решение владельца), только ведём туда карту.
+  mapQuery: 'Липецк, улица Звёздная, школа № 50',
   phone: '+7 (904) 281-14-90',
   phoneHref: 'tel:+79042811490',
   telegram: 'https://t.me/igor_boxingcoach',
@@ -44,7 +46,7 @@ export const site = {
     { src: '/img/competition1.jpg', alt: 'Тренер с кубком и ученик с медалью на соревнованиях', pos: '50% 30%', span: 'lg:col-span-6', m: 'col-span-2 aspect-[5/4]' },
     { src: '/img/training4.jpg', alt: 'Ученики после спарринга', pos: '50% 30%', span: 'lg:col-span-3', m: 'aspect-[3/4]' },
     { src: '/img/competition4.jpg', alt: 'Тренер с учеником у ринга', pos: '45% 30%', span: 'lg:col-span-3', m: 'aspect-[3/4]' },
-    { src: '/img/kids2.jpg', alt: 'Детская группа', pos: '50% 60%', span: 'lg:col-span-8', m: 'col-span-2 aspect-[3/2]' },
+    { src: '/img/kids4.jpg', alt: 'Игорь Плаксин с детской группой в боевой стойке', pos: '50% 50%', span: 'lg:col-span-8', m: 'col-span-2 aspect-[3/2]' },
     { src: '/img/kids3.jpg', alt: 'Юные боксёры с кубками и грамотами', pos: '50% 48%', span: 'lg:col-span-4', m: 'col-span-2 aspect-[5/4]' },
   ],
   faq: [

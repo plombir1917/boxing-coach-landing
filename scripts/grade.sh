@@ -7,7 +7,8 @@ cd "$(dirname "$0")/.."
 TARGET=${TARGET:-8}
 YT=${YT:-88}   # целевая средняя яркость 0–255
 mkdir -p public/img/w
-for src in photos-src/*.jpg; do
+[ $# -gt 0 ] || set -- photos-src/*.jpg   # можно передать отдельные файлы
+for src in "$@"; do
   b=$(basename "$src" .jpg)
   sat=$(ffmpeg -v error -i "$src" -vf "scale=400:-2,signalstats,metadata=print:key=lavfi.signalstats.SATAVG:file=-" -f null - | grep SATAVG | cut -d= -f2)
   y=$(ffmpeg -v error -i "$src" -vf "scale=400:-2,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-" -f null - | grep YAVG | cut -d= -f2)
