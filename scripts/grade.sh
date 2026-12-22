@@ -14,7 +14,7 @@ for src in photos-src/*.jpg; do
   k=$(python3 -c "s=float('$sat');print(1.0 if s<4 else max(.30,min(.8,$TARGET/s)))")
   br=$(python3 -c "print(round(max(-.12,min(.12,($YT-float('$y'))/255*.6)),3))")
   # зелень, синий и жёлтый приглушены, красный и кожа остаются — все кадры в одной гамме
-  vf="huesaturation=colors=g+c+b+m:saturation=-.75:strength=2,huesaturation=colors=y:saturation=-.6,eq=saturation=$k:contrast=1.05:brightness=$br,colorbalance=rs=.08:gs=.0:bs=-.05:rm=.05:gm=-.015:bm=-.04:rh=.02:gh=-.005:bh=-.035,curves=all='0/0.02 0.25/0.22 0.75/0.74 1/0.90'"
+  vf="huesaturation=colors=g+c+b+m:saturation=-.92:strength=2,huesaturation=colors=y:saturation=-.6,eq=saturation=$k:contrast=1.05:brightness=$br,colorbalance=rs=.08:gs=.0:bs=-.05:rm=.05:gm=-.015:bm=-.04:rh=.02:gh=-.005:bh=-.035,curves=all='0/0.02 0.25/0.22 0.75/0.74 1/0.90'"
   # цвет и уменьшение за один проход из исходника (без повторного сжатия), Lanczos — резче при уменьшении
   ffmpeg -v error -y -i "$src" -vf "$vf" -q:v 2 "public/img/$b.jpg"
   for w in 800 1200 1600; do

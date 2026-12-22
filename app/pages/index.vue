@@ -141,8 +141,8 @@ watch(menu, async (v) => {
         </div>
       </div>
       <Transition enter-from-class="opacity-0 -translate-y-2" leave-to-class="opacity-0 -translate-y-2" enter-active-class="transition duration-200" leave-active-class="transition duration-150">
-      <nav v-if="menu" id="mnav" aria-label="Основное меню" class="lg:hidden px-5 pb-6 flex flex-col text-lg">
-        <a v-for="n in nav" :key="n.href" :href="n.href" class="py-3 border-b border-white/10" :class="active === n.href ? 'text-bone font-semibold border-l-2 border-l-blood pl-3' : 'text-bone/75'" @click="menu = false">{{ n.label }}</a>
+      <nav v-if="menu" id="mnav" aria-label="Основное меню" class="lg:hidden px-5 pb-6 flex flex-col">
+        <a v-for="n in nav" :key="n.href" :href="n.href" class="py-4 border-b border-white/10 font-display font-medium text-[22px] leading-tight tracking-[-.025em]" :class="active === n.href ? 'text-blood-text' : 'text-bone'" @click="menu = false">{{ n.label }}</a>
         <a :href="site.telegram" class="btn btn-red mt-5 px-5 h-12" @click="menu = false">Записаться на тренировку</a>
         <a :href="site.phoneHref" class="btn btn-line mt-3 px-5 h-12"><Phone :size="18" /> {{ site.phone }}</a>
       </nav>
@@ -190,12 +190,12 @@ watch(menu, async (v) => {
       </section>
 
       <!-- тренер -->
-      <section id="coach" data-nav="#coach" class="scroll-mt-20 py-24 md:py-40">
+      <section id="coach" data-nav="#coach" class="scroll-mt-20 py-20 md:py-40">
         <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 grid md:grid-cols-2 gap-12 md:gap-10 lg:gap-24 items-center">
           <figure data-reveal class="relative">
             <!-- тренер без фона (scripts/trainer.sh) на тёмной плашке, голова выходит над её краем -->
             <div class="relative aspect-[4/5]">
-              <div class="absolute inset-x-0 bottom-0 top-[24%] bg-gradient-to-b from-[#221e1b] to-[#151211]" aria-hidden="true" />
+              <div class="absolute inset-x-0 bottom-0 top-[24%] bg-gradient-to-b from-[#35302b] to-[#1b1715]" aria-hidden="true" />
               <img src="/img/trainer-cut.png" srcset="/img/w/trainer-cut-800.webp 800w, /img/w/trainer-cut-1200.webp 1024w" sizes="(min-width:1320px) 560px, (min-width:768px) 42vw, calc(100vw - 40px)" alt="Игорь Плаксин" loading="lazy" decoding="async"
                 class="absolute bottom-0 left-1/2 -translate-x-1/2 h-full w-auto max-w-none">
             </div>
@@ -220,7 +220,7 @@ watch(menu, async (v) => {
 
       <!-- принцип тренера -->
       <section data-nav="" class="relative overflow-hidden border-y border-white/10">
-        <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 py-24 md:py-40">
+        <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 py-20 md:py-40">
           <p class="font-display font-bold uppercase leading-[1.04] tracking-[-.035em] text-[6.7vw] md:text-[clamp(48px,6.6vw,96px)]">
             <span class="lit block">Сначала техника.</span>
             <span class="lit block">Потом скорость.</span>
@@ -230,7 +230,7 @@ watch(menu, async (v) => {
       </section>
 
       <!-- форматы -->
-      <section id="training" data-nav="#training" class="scroll-mt-20 py-24 md:py-40 bg-night-2">
+      <section id="training" data-nav="#training" class="scroll-mt-20 py-20 md:py-40 bg-night-2">
         <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10">
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <h2 data-reveal class="h2">Тренировки</h2>
@@ -258,7 +258,7 @@ watch(menu, async (v) => {
       </section>
 
       <!-- первая тренировка -->
-      <section data-nav="" class="py-24 md:py-40">
+      <section data-nav="" class="py-20 md:py-40">
         <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10">
           <h2 data-reveal class="h2 max-w-[16ch]">Как проходит первая тренировка</h2>
           <ol class="mt-12 md:mt-20 border-b border-white/15">
@@ -272,7 +272,7 @@ watch(menu, async (v) => {
       </section>
 
       <!-- фото -->
-      <section data-nav="" class="pb-24 md:pb-40">
+      <section data-nav="" class="pb-20 md:pb-40">
         <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10">
           <div class="flex items-end justify-between gap-6">
             <h2 data-reveal class="h2">Зал и ученики</h2>
@@ -289,7 +289,7 @@ watch(menu, async (v) => {
 
 
       <!-- вопросы -->
-      <section id="faq" data-nav="#faq" class="scroll-mt-20 py-24 md:py-40 bg-night-2">
+      <section id="faq" data-nav="#faq" class="scroll-mt-20 py-20 md:py-40 bg-night-2">
         <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 grid lg:grid-cols-[5fr_7fr] gap-10 lg:gap-20">
           <div class="lg:sticky lg:top-28 self-start">
             <h2 data-reveal class="h2 lg:-mt-2">Вопросы</h2>
@@ -313,8 +313,9 @@ watch(menu, async (v) => {
         <!-- кадр из угла ринга: на десктопе справа, на телефоне сверху -->
         <div class="relative h-[92vw] max-h-[620px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:max-h-none lg:w-[56%]">
           <Photo src="/img/competition3.jpg" alt="Тренер с учеником в углу ринга между раундами" sizes="(min-width:1024px) 56vw, 100vw" class="bw h-full w-full object-cover object-[60%_30%]" />
-          <div class="absolute inset-0 hidden lg:block bg-gradient-to-r from-night via-night/50 via-40% to-transparent" />
-          <div class="absolute inset-0 bg-gradient-to-t from-night via-transparent via-45% to-transparent lg:via-night/60 lg:via-30% lg:to-60%" />
+          <!-- на пиксель шире фото: иначе Safari оставляет тонкую светлую линию по краю -->
+          <div class="absolute -inset-px hidden lg:block bg-gradient-to-r from-night from-[1%] via-night/50 via-40% to-transparent" />
+          <div class="absolute -inset-px bg-gradient-to-t from-night from-[1%] via-transparent via-45% to-transparent lg:via-night/60 lg:via-30% lg:to-60%" />
         </div>
         <div class="relative mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 -mt-24 lg:mt-0 pb-16 lg:py-40">
           <h2 data-reveal class="font-display font-bold uppercase leading-[.95] tracking-[-.03em] text-[clamp(32px,9vw,64px)] lg:text-[clamp(48px,5vw,88px)] max-w-[14ch]">Приходите на&nbsp;первую тренировку</h2>
@@ -350,5 +351,5 @@ watch(menu, async (v) => {
 </template>
 
 <style scoped>
-a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--color-blood); outline-offset: 3px; border-radius: 6px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--color-bone); outline-offset: 3px; border-radius: 4px; }
 </style>
