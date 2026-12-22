@@ -18,6 +18,7 @@ npm run generate   # статический сайт в .output/public
 - Первый экран: `photos-src/hero-plate.png` (зал без тренера) и `hero-fg.png` (тренер с грушей на
   прозрачном фоне) — слои для анимации глубины, `hero-bg.jpg` — их сложение. После `grade.sh`
   запустить `scripts/layers.sh`.
+- Фото кешируются у посетителей на 30 дней: после `grade.sh` увеличить `v` в `app/components/Photo.vue`.
 - Превью ссылки в соцсетях — `public/og.jpg` (1200×630).
 
 ## Домен

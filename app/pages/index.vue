@@ -130,7 +130,7 @@ watch(menu, async (v) => {
           <span class="block text-[12px] text-mute">тренер по боксу</span>
         </a>
         <nav aria-label="Основное меню" class="hidden lg:flex items-center gap-9 text-[15px] text-bone/80">
-          <a v-for="n in nav" :key="n.href" :href="n.href" class="relative py-2 hover:text-bone transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-blood after:origin-left after:transition-transform after:duration-300" :class="active === n.href ? 'text-bone after:scale-x-100' : 'after:scale-x-0'" :aria-current="active === n.href ? 'true' : undefined">{{ n.label }}</a>
+          <a v-for="n in nav" :key="n.href" :href="n.href" class="relative py-3 hover:text-bone transition-colors after:absolute after:inset-x-0 after:bottom-1 after:h-px after:bg-blood after:origin-left after:transition-transform after:duration-300" :class="active === n.href ? 'text-bone after:scale-x-100' : 'after:scale-x-0'" :aria-current="active === n.href ? 'true' : undefined">{{ n.label }}</a>
         </nav>
         <div class="flex items-center gap-2 justify-self-end">
           <a :href="site.phoneHref" class="hidden xl:inline-flex items-center gap-2 px-3 h-11 text-[15px] text-bone/85 hover:text-bone transition-colors"><Phone :size="16" /> {{ site.phone }}</a>
@@ -184,7 +184,7 @@ watch(menu, async (v) => {
           </div>
           <div class="mt-7 md:mt-16 lg:mt-0 pt-4 md:pt-5 border-t border-white/15 flex items-center justify-between text-sm text-bone/60">
             <span class="inline-flex items-center gap-2"><MapPin :size="16" /> {{ site.city }}, {{ site.address }}</span>
-            <a href="#coach" class="hidden sm:inline-flex items-center gap-2 hover:text-bone transition-colors">Листайте <ArrowDown :size="16" /></a>
+            <a href="#coach" class="hidden sm:inline-flex items-center gap-2 h-11 -my-3 hover:text-bone transition-colors">Листайте <ArrowDown :size="16" /></a>
           </div>
         </div>
       </section>
