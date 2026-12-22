@@ -9,7 +9,7 @@ const description = 'Бокс в Липецке: персональные тре
 useSeoMeta({
   title,
   description,
-  themeColor: '#0c0c0d',
+  themeColor: '#0d0c0b',
   ogType: 'website',
   ogLocale: 'ru_RU',
   ogSiteName: 'Игорь Плаксин — тренер по боксу',
@@ -89,7 +89,7 @@ function pointerParallax() {
 }
 let scroller: HTMLElement | null = null
 onMounted(() => {
-  nextTick(pointerParallax)
+  pointerParallax()
   // Встроенный браузер Telegram рисует свою полупрозрачную панель над страницей, и прокрученный
   // контент виден над шапкой. Там прокручиваем не окно, а корневой блок — под панелью остаётся фон.
   const w = window as unknown as { TelegramWebviewProxy?: unknown, TelegramWebview?: unknown }
@@ -134,8 +134,8 @@ watch(menu, async (v) => {
         </nav>
         <div class="flex items-center gap-2 justify-self-end">
           <a :href="site.phoneHref" class="hidden xl:inline-flex items-center gap-2 px-3 h-11 text-[15px] text-bone/85 hover:text-bone transition-colors"><Phone :size="16" /> {{ site.phone }}</a>
-          <a :href="site.telegram" class="hidden sm:inline-flex items-center gap-2 bg-blood hover:bg-[#ee3229] transition-colors px-5 h-11 rounded-full text-[15px] font-semibold">Записаться</a>
-          <button class="lg:hidden size-11 grid place-items-center rounded-full border border-white/20" :aria-expanded="menu" aria-controls="mnav" aria-label="Меню" @click="menu = !menu">
+          <a :href="site.telegram" class="btn btn-red max-sm:hidden px-5 h-11 text-[15px]">Записаться</a>
+          <button class="lg:hidden size-11 grid place-items-center rounded-[4px] border border-white/20" :aria-expanded="menu" aria-controls="mnav" aria-label="Меню" @click="menu = !menu">
             <X v-if="menu" :size="20" /><Menu v-else :size="20" />
           </button>
         </div>
@@ -143,8 +143,8 @@ watch(menu, async (v) => {
       <Transition enter-from-class="opacity-0 -translate-y-2" leave-to-class="opacity-0 -translate-y-2" enter-active-class="transition duration-200" leave-active-class="transition duration-150">
       <nav v-if="menu" id="mnav" aria-label="Основное меню" class="lg:hidden px-5 pb-6 flex flex-col text-lg">
         <a v-for="n in nav" :key="n.href" :href="n.href" class="py-3 border-b border-white/10" :class="active === n.href ? 'text-bone font-semibold border-l-2 border-l-blood pl-3' : 'text-bone/75'" @click="menu = false">{{ n.label }}</a>
-        <a :href="site.telegram" class="mt-5 inline-flex justify-center items-center bg-blood px-5 h-12 rounded-full font-semibold" @click="menu = false">Записаться на тренировку</a>
-        <a :href="site.phoneHref" class="mt-3 inline-flex justify-center items-center gap-2 px-5 h-12 rounded-full border border-white/25 font-semibold"><Phone :size="18" /> {{ site.phone }}</a>
+        <a :href="site.telegram" class="btn btn-red mt-5 px-5 h-12" @click="menu = false">Записаться на тренировку</a>
+        <a :href="site.phoneHref" class="btn btn-line mt-3 px-5 h-12"><Phone :size="18" /> {{ site.phone }}</a>
       </nav>
       </Transition>
     </header>
@@ -169,16 +169,16 @@ watch(menu, async (v) => {
         <div class="relative h-full mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 flex flex-col justify-end pb-5 md:pb-14 [@media(max-height:500px)]:pt-20 [@media(max-height:500px)]:pb-4">
           <!-- на десктопе заголовок с кнопкой — по центру высоты (под шапкой), адрес — внизу -->
           <div class="lg:flex-1 lg:flex lg:flex-col lg:justify-center lg:pt-20">
-            <h1 data-reveal class="font-display font-bold uppercase leading-[.95] tracking-[-.03em] text-[clamp(28px,9.8vw,64px)] lg:text-[clamp(48px,4.4vw,92px)] [@media(max-height:500px)]:text-[34px]">
+            <h1 data-reveal class="font-display font-bold uppercase leading-[.95] tracking-[-.03em] text-[clamp(28px,9.8vw,64px)] lg:text-[clamp(48px,4.8vw,78px)] [@media(max-height:500px)]:text-[34px]">
               Тренировки<br>по&nbsp;боксу<br>в&nbsp;Липецке
             </h1>
-            <p data-reveal style="--d:120ms" class="mt-3 md:mt-4 max-w-[40ch] text-lg md:text-xl text-bone/85 leading-snug">
+            <p data-reveal style="--d:120ms" class="mt-4 md:mt-6 max-w-[40ch] text-lg md:text-[22px] text-bone/85 leading-snug">
               {{ nb('Групповые и персональные занятия.') }}
             </p>
             <div data-reveal style="--d:220ms" class="mt-8 flex flex-col sm:flex-row gap-3">
-              <a :href="site.telegram" class="group inline-flex justify-center sm:justify-start items-center gap-3 whitespace-nowrap max-[359px]:gap-2 max-[359px]:text-[16px] bg-blood hover:bg-[#ee3229] transition-colors pl-7 pr-5 h-14 rounded-full text-[17px] font-semibold">
+              <a :href="site.telegram" class="btn btn-red group px-8 h-[60px] text-[17px] max-[359px]:text-[16px]">
                 Записаться на тренировку
-                <span class="size-8 rounded-full bg-white/15 grid place-items-center transition-transform group-hover:translate-x-0.5 max-[359px]:hidden"><ArrowRight :size="18" /></span>
+                <ArrowRight :size="20" class="transition-transform duration-300 group-hover:translate-x-1" />
               </a>
             </div>
           </div>
@@ -190,28 +190,28 @@ watch(menu, async (v) => {
       </section>
 
       <!-- тренер -->
-      <section id="coach" data-nav="#coach" class="scroll-mt-20 py-24 md:py-32">
-        <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 grid md:grid-cols-[5fr_6fr] gap-12 md:gap-10 lg:gap-20 items-center">
+      <section id="coach" data-nav="#coach" class="scroll-mt-20 py-24 md:py-40">
+        <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 grid md:grid-cols-2 gap-12 md:gap-10 lg:gap-24 items-center">
           <figure data-reveal class="relative">
             <!-- тренер без фона (scripts/trainer.sh) на тёмной плашке, голова выходит над её краем -->
             <div class="relative aspect-[4/5]">
-              <div class="absolute inset-x-0 bottom-0 top-[24%] rounded-[6px] border border-white/[.06] bg-gradient-to-b from-[#1d1c1e] to-[#141315]" aria-hidden="true" />
+              <div class="absolute inset-x-0 bottom-0 top-[24%] bg-gradient-to-b from-[#221e1b] to-[#151211]" aria-hidden="true" />
               <img src="/img/trainer-cut.png" srcset="/img/w/trainer-cut-800.webp 800w, /img/w/trainer-cut-1200.webp 1024w" sizes="(min-width:1320px) 560px, (min-width:768px) 42vw, calc(100vw - 40px)" alt="Игорь Плаксин" loading="lazy" decoding="async"
-                class="absolute bottom-0 left-1/2 -translate-x-1/2 h-full w-auto max-w-none rounded-b-[6px]">
+                class="absolute bottom-0 left-1/2 -translate-x-1/2 h-full w-auto max-w-none">
             </div>
           </figure>
           <div>
-            <h2 data-reveal class="font-display font-semibold leading-[1.05] tracking-[-.02em] text-[clamp(32px,4.2vw,60px)]">
+            <h2 data-reveal class="h2">
               Классическая школа бокса и&nbsp;внимание к&nbsp;каждому
             </h2>
             <div data-reveal style="--d:100ms" class="mt-8 space-y-5 text-lg text-bone/80 leading-relaxed max-w-[58ch]">
               <p>{{ nb('Я тренирую больше пяти лет: взрослых, которые пришли с нуля, и ребят, которые выходят на ринг и привозят медали с турниров.') }}</p>
               <p>{{ nb('Ставлю технику по классической школе. На каждой тренировке смотрю за каждым и поправляю ошибки — так техника становится привычкой, а не набором движений.') }}</p>
             </div>
-            <dl data-reveal style="--d:180ms" class="mt-12 grid grid-cols-2 max-w-md gap-6 border-t border-white/10 pt-8">
+            <dl data-reveal style="--d:180ms" class="mt-12 md:mt-14 grid grid-cols-2 gap-6 border-t border-white/15 pt-8">
               <div v-for="f in site.facts" :key="f.label">
-                <dt class="font-display font-semibold text-[clamp(30px,3.4vw,48px)] leading-none">{{ f.value }}</dt>
-                <dd class="mt-3 text-sm text-mute leading-snug">{{ f.label }}</dd>
+                <dt class="font-display font-medium tracking-[-.04em] text-[clamp(40px,5vw,76px)] leading-none">{{ f.value }}</dt>
+                <dd class="mt-3 text-[15px] text-mute leading-snug">{{ f.label }}</dd>
               </div>
             </dl>
           </div>
@@ -220,65 +220,67 @@ watch(menu, async (v) => {
 
       <!-- принцип тренера -->
       <section data-nav="" class="relative overflow-hidden border-y border-white/10">
-        <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 py-20 md:py-28">
-          <p class="font-display font-bold uppercase leading-[1] tracking-[-.03em] text-[clamp(34px,6vw,92px)]">
-            <span data-reveal class="block">Сначала техника.</span>
-            <span data-reveal style="--d:140ms" class="block text-bone/45">Потом скорость.</span>
-            <span data-reveal style="--d:280ms" class="block text-blood-text">Потом сила.</span>
+        <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 py-24 md:py-40">
+          <p class="font-display font-bold uppercase leading-[1.04] tracking-[-.035em] text-[6.7vw] md:text-[clamp(48px,6.6vw,96px)]">
+            <span class="lit block">Сначала техника.</span>
+            <span class="lit block">Потом скорость.</span>
+            <span class="lit block text-[#d92a20]">Потом сила.</span>
           </p>
         </div>
       </section>
 
       <!-- форматы -->
-      <section id="training" data-nav="#training" class="scroll-mt-20 py-24 md:py-32 bg-night-2">
+      <section id="training" data-nav="#training" class="scroll-mt-20 py-24 md:py-40 bg-night-2">
         <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10">
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <h2 data-reveal class="font-display font-semibold leading-[1.05] tracking-[-.02em] text-[clamp(32px,4.2vw,60px)]">Тренировки</h2>
+            <h2 data-reveal class="h2">Тренировки</h2>
             <p data-reveal class="max-w-[42ch] text-bone/70 text-lg">{{ nb('Три формата — выберите свой или спросите меня, с чего лучше начать.') }}</p>
           </div>
 
-          <div class="mt-14 md:mt-20 space-y-16 md:space-y-24">
-            <article v-for="(f, i) in site.formats" :key="f.title" class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-              <div data-reveal class="overflow-hidden rounded-[4px]" :class="i % 2 ? 'lg:order-2' : ''">
-                <Photo :src="f.img" :alt="f.title" sizes="(min-width:1320px) 600px, (min-width:1024px) 45vw, calc(100vw - 40px)" class="bw w-full aspect-[4/3] md:max-lg:aspect-[16/9] object-cover" :style="{ objectPosition: f.pos }" />
-              </div>
-              <div data-reveal style="--d:100ms">
-                <h3 class="font-display font-semibold text-[clamp(24px,2.6vw,38px)] leading-tight tracking-[-.01em]">{{ nb(f.title) }}</h3>
-                <p class="mt-5 text-lg text-bone/75 leading-relaxed max-w-[52ch]">{{ nb(f.text) }}</p>
-                <ul class="mt-6 space-y-2.5">
-                  <li v-for="p in f.points" :key="p" class="flex items-center gap-3 text-bone/90"><span class="h-px w-5 bg-blood shrink-0" />{{ nb(p) }}</li>
-                </ul>
-                <a :href="site.telegram" class="group mt-8 inline-flex items-center gap-3 min-h-11 font-semibold text-bone border-b border-white/25 hover:border-blood-text transition-colors">Узнать стоимость и записаться <ArrowRight :size="18" class="text-blood-text transition-transform group-hover:translate-x-1" /></a>
-              </div>
-            </article>
-          </div>
+        </div>
+
+        <!-- фото в край экрана, текст — по полю контейнера -->
+        <div class="gut mt-14 md:mt-20 space-y-20 lg:space-y-28">
+          <article v-for="(f, i) in site.formats" :key="f.title" class="grid items-center" :class="i % 2 ? 'lg:grid-cols-[43fr_57fr]' : 'lg:grid-cols-[57fr_43fr]'">
+            <div data-photo class="overflow-hidden" :class="i % 2 ? 'lg:order-2' : ''">
+              <Photo :src="f.img" :alt="f.title" sizes="(min-width:1024px) 57vw, 100vw" class="bw w-full aspect-[4/3] md:aspect-[16/10] lg:aspect-auto lg:h-[clamp(480px,42vw,760px)] object-cover" :style="{ objectPosition: f.pos }" />
+            </div>
+            <div data-reveal style="--d:120ms" class="pt-8 lg:py-0 px-[var(--gut)]" :class="i % 2 ? 'lg:pr-16 xl:pr-20' : 'lg:pl-16 xl:pl-20'">
+              <h3 class="font-display font-medium text-[clamp(25px,2.7vw,42px)] leading-[1.12] tracking-[-.025em]">{{ nb(f.title) }}</h3>
+              <p class="mt-5 text-lg text-bone/75 leading-relaxed max-w-[46ch]">{{ nb(f.text) }}</p>
+              <ul class="mt-7 border-t border-white/12 max-w-[30rem]">
+                <li v-for="p in f.points" :key="p" class="py-3 border-b border-white/12 text-bone/90">{{ nb(p) }}</li>
+              </ul>
+              <a :href="site.telegram" class="group mt-8 inline-flex items-center gap-3 min-h-11 font-semibold text-bone border-b border-white/25 hover:border-blood-text transition-colors">Узнать стоимость и записаться <ArrowRight :size="18" class="text-blood-text transition-transform group-hover:translate-x-1" /></a>
+            </div>
+          </article>
         </div>
       </section>
 
       <!-- первая тренировка -->
-      <section data-nav="" class="py-24 md:py-32">
+      <section data-nav="" class="py-24 md:py-40">
         <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10">
-          <h2 data-reveal class="font-display font-semibold leading-[1.05] tracking-[-.02em] text-[clamp(32px,4.2vw,60px)] max-w-[16ch]">Как проходит первая тренировка</h2>
-          <ol class="mt-14 md:mt-20 grid md:grid-cols-3 gap-10 md:gap-12">
-            <li v-for="(s, i) in site.steps" :key="s.title" data-reveal :style="`--d:${i * 90}ms`" class="border-t border-white/15 pt-6">
-              <span class="block font-display font-bold text-[clamp(44px,6vw,88px)] leading-none tracking-[-.04em] text-bone/35" aria-hidden="true">0{{ i + 1 }}</span>
-              <h3 class="mt-5 font-display font-semibold text-xl md:text-2xl leading-snug md:min-h-[2lh]">{{ nb(s.title) }}</h3>
-              <p class="mt-3 text-bone/70 text-lg leading-relaxed max-w-[38ch]">{{ nb(s.text) }}</p>
+          <h2 data-reveal class="h2 max-w-[16ch]">Как проходит первая тренировка</h2>
+          <ol class="mt-12 md:mt-20 border-b border-white/15">
+            <li v-for="(s, i) in site.steps" :key="s.title" data-reveal class="border-t border-white/15 py-8 md:py-11 grid grid-cols-[2.25rem_1fr] md:grid-cols-[1fr_5fr_6fr] gap-x-3 md:gap-x-8 gap-y-3 items-baseline">
+              <span class="font-display font-medium text-lg md:text-xl text-blood-text tabular-nums" aria-hidden="true">{{ i + 1 }}</span>
+              <h3 class="font-display font-medium text-[clamp(21px,2.5vw,38px)] leading-[1.15] tracking-[-.025em]">{{ nb(s.title) }}</h3>
+              <p class="max-md:col-start-2 text-bone/70 text-lg leading-relaxed max-w-[46ch]">{{ nb(s.text) }}</p>
             </li>
           </ol>
         </div>
       </section>
 
       <!-- фото -->
-      <section data-nav="" class="pb-24 md:pb-32">
+      <section data-nav="" class="pb-24 md:pb-40">
         <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10">
           <div class="flex items-end justify-between gap-6">
-            <h2 data-reveal class="font-display font-semibold leading-[1.05] tracking-[-.02em] text-[clamp(32px,4.2vw,60px)]">Зал и ученики</h2>
+            <h2 data-reveal class="h2">Зал и ученики</h2>
             <a :href="site.vk" class="group hidden sm:inline-flex items-center gap-3 min-h-11 font-semibold border-b border-white/25 hover:border-blood-text transition-colors">Больше во ВКонтакте <ArrowRight :size="18" class="text-blood-text transition-transform group-hover:translate-x-1" /></a>
           </div>
-          <div class="mt-12 grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
-            <figure v-for="(g, i) in site.gallery" :key="g.src" data-reveal :style="`--d:${(i % 3) * 70}ms`" class="overflow-hidden rounded-[4px] aspect-[4/5]">
-              <Photo :src="g.src" :alt="g.alt" sizes="(min-width:1320px) 560px, (min-width:1024px) 42vw, 70vw" class="bw h-full w-full object-cover" :style="{ objectPosition: g.pos || '50% 35%' }" />
+          <div class="mt-12 md:mt-16 grid grid-cols-2 lg:grid-cols-12 gap-3 md:gap-4">
+            <figure v-for="(g, i) in site.gallery" :key="g.src" data-photo :style="`--d:${(i % 3) * 90}ms`" class="overflow-hidden lg:aspect-auto lg:h-[clamp(420px,37vw,600px)]" :class="[g.span, g.m]">
+              <Photo :src="g.src" :alt="g.alt" sizes="(min-width:1024px) 56vw, 100vw" class="bw h-full w-full object-cover" :style="{ objectPosition: g.pos }" />
             </figure>
           </div>
           <a :href="site.vk" class="sm:hidden mt-6 inline-flex items-center gap-3 min-h-11 font-semibold border-b border-white/25">Больше во ВКонтакте <ArrowRight :size="18" class="text-blood-text" /></a>
@@ -287,10 +289,10 @@ watch(menu, async (v) => {
 
 
       <!-- вопросы -->
-      <section id="faq" data-nav="#faq" class="scroll-mt-20 py-24 md:py-32 bg-night-2">
+      <section id="faq" data-nav="#faq" class="scroll-mt-20 py-24 md:py-40 bg-night-2">
         <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 grid lg:grid-cols-[5fr_7fr] gap-10 lg:gap-20">
           <div class="lg:sticky lg:top-28 self-start">
-            <h2 data-reveal class="font-display font-semibold leading-[1.05] tracking-[-.02em] text-[clamp(32px,4.2vw,60px)] lg:-mt-2">Вопросы</h2>
+            <h2 data-reveal class="h2 lg:-mt-2">Вопросы</h2>
             <p data-reveal style="--d:100ms" class="mt-5 text-lg text-bone/70 max-w-[32ch]">{{ nb('Не нашли ответ? Напишите — отвечу сам.') }}</p>
             <a data-reveal style="--d:160ms" :href="site.telegram" class="group mt-4 inline-flex items-center gap-3 min-h-11 font-semibold border-b border-white/25 hover:border-blood-text transition-colors"><Send :size="17" class="text-blood-text" /> Написать в Telegram</a>
           </div>
@@ -308,15 +310,18 @@ watch(menu, async (v) => {
 
       <!-- запись и контакты -->
       <section id="contacts" data-nav="#contacts" class="scroll-mt-20 relative overflow-hidden">
-        <Photo src="/img/competition3.jpg" alt="" sizes="max(100vw, 1000px)" class="bw absolute inset-0 h-full w-full object-cover object-[50%_40%] opacity-60" />
-        <div class="absolute inset-0 bg-gradient-to-r from-night via-night/85 to-night/30" />
-        <div class="absolute inset-0 bg-gradient-to-b from-night via-transparent to-night" />
-        <div class="relative mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 py-24 md:py-32">
-          <h2 data-reveal class="font-display font-bold uppercase leading-[.95] tracking-[-.03em] text-[clamp(40px,6.4vw,96px)] max-w-[14ch]">Приходите на&nbsp;первую тренировку</h2>
+        <!-- кадр из угла ринга: на десктопе справа, на телефоне сверху -->
+        <div class="relative h-[92vw] max-h-[620px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:max-h-none lg:w-[56%]">
+          <Photo src="/img/competition3.jpg" alt="Тренер с учеником в углу ринга между раундами" sizes="(min-width:1024px) 56vw, 100vw" class="bw h-full w-full object-cover object-[60%_30%]" />
+          <div class="absolute inset-0 hidden lg:block bg-gradient-to-r from-night via-night/50 via-40% to-transparent" />
+          <div class="absolute inset-0 bg-gradient-to-t from-night via-transparent via-45% to-transparent lg:via-night/60 lg:via-30% lg:to-60%" />
+        </div>
+        <div class="relative mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 -mt-24 lg:mt-0 pb-16 lg:py-40">
+          <h2 data-reveal class="font-display font-bold uppercase leading-[.95] tracking-[-.03em] text-[clamp(32px,9vw,64px)] lg:text-[clamp(48px,5vw,88px)] max-w-[14ch]">Приходите на&nbsp;первую тренировку</h2>
           <p data-reveal style="--d:100ms" class="mt-6 max-w-[48ch] text-lg md:text-xl text-bone/80">{{ nb('Напишите в Telegram или позвоните — подберу группу и время. Отвечаю сам.') }}</p>
           <div data-reveal style="--d:180ms" class="mt-10 flex flex-wrap gap-3">
-            <a :href="site.telegram" class="inline-flex items-center gap-3 bg-blood hover:bg-[#ee3229] transition-colors px-7 h-14 rounded-full text-[17px] font-semibold"><Send :size="19" /> Написать в Telegram</a>
-            <a :href="site.phoneHref" class="inline-flex items-center gap-3 px-7 h-14 rounded-full border border-white/30 hover:border-white/70 hover:bg-white/5 transition-colors text-[17px] font-semibold"><Phone :size="19" /> {{ site.phone }}</a>
+            <a :href="site.telegram" class="btn btn-red px-8 h-[60px] text-[17px] max-sm:w-full"><Send :size="19" /> Написать в Telegram</a>
+            <a :href="site.phoneHref" class="btn btn-line px-8 h-[60px] text-[17px] max-sm:w-full"><Phone :size="19" /> {{ site.phone }}</a>
           </div>
           <div class="mt-16 pt-8 border-t border-white/15 grid sm:grid-cols-3 gap-8 text-bone/80">
             <div><p class="text-sm text-mute">Адрес</p><p class="mt-1 min-h-11 flex items-center text-lg">{{ site.city }}, {{ site.address }}</p><a :href="mapUrl" class="inline-flex items-center gap-1.5 min-h-11 text-sm text-bone/70 hover:text-bone underline underline-offset-4 decoration-white/30">Открыть на карте</a></div>
@@ -330,8 +335,8 @@ watch(menu, async (v) => {
     <!-- кнопка записи на телефоне после первого экрана -->
     <Transition enter-from-class="translate-y-full" leave-to-class="translate-y-full" enter-active-class="transition-transform duration-300" leave-active-class="transition-transform duration-300">
       <div v-if="pastHero && !atContacts && !menu" class="sm:hidden fixed inset-x-0 bottom-0 z-40 p-3 pb-[max(.75rem,env(safe-area-inset-bottom))] bg-night/95 border-t border-white/10 flex gap-2">
-        <a :href="site.telegram" class="flex-1 flex justify-center items-center gap-2 bg-blood h-12 rounded-full font-semibold">Записаться на тренировку</a>
-        <a :href="site.phoneHref" class="size-12 shrink-0 grid place-items-center rounded-full border border-white/25" aria-label="Позвонить"><Phone :size="20" /></a>
+        <a :href="site.telegram" class="btn btn-red flex-1 h-12">Записаться на тренировку</a>
+        <a :href="site.phoneHref" class="btn btn-line size-12 shrink-0" aria-label="Позвонить"><Phone :size="20" /></a>
       </div>
     </Transition>
 
