@@ -28,6 +28,8 @@ export function usePageSeo(p: { title: string; description: string; path: string
       { rel: 'manifest', href: '/site.webmanifest' },
     ],
     meta: [
+      // до загрузки стилей браузер рисует тёмный фон, а не белую вспышку
+      { name: 'color-scheme', content: 'dark' },
       ...(yandexVerification ? [{ name: 'yandex-verification', content: yandexVerification }] : []),
       ...(googleVerification ? [{ name: 'google-site-verification', content: googleVerification }] : []),
     ],

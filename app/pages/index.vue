@@ -82,6 +82,7 @@ watch(menu, async (v) => {
 
 <template>
   <div ref="root" class="page bg-night text-bone font-body antialiased selection:bg-blood selection:text-white">
+    <SiteLoader />
     <a href="#coach" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-bone focus:text-night focus:px-4 focus:py-2 focus:rounded-full">К содержимому</a>
     <!-- шапка -->
     <header
@@ -104,7 +105,7 @@ watch(menu, async (v) => {
           </button>
         </div>
       </div>
-      <Transition enter-from-class="opacity-0 -translate-y-2" leave-to-class="opacity-0 -translate-y-2" enter-active-class="transition duration-200" leave-active-class="transition duration-150">
+      <Transition enter-from-class="opacity-0 -translate-y-2" leave-to-class="opacity-0 -translate-y-2" enter-active-class="transition-[opacity,translate] duration-300 ease-soft" leave-active-class="transition-[opacity,translate] duration-200 ease-soft">
       <nav v-if="menu" id="mnav" aria-label="Основное меню" class="lg:hidden px-5 pb-6 flex flex-col">
         <a v-for="n in nav" :key="n.href" :href="n.href" class="py-4 border-b border-white/10 font-display font-medium text-[22px] leading-tight tracking-[-.025em]" :class="active === n.href ? 'text-blood-text' : 'text-bone'" @click="menu = false">{{ n.label }}</a>
         <a :href="site.telegram" class="btn btn-red mt-5 px-5 h-12" @click="menu = false">Записаться на тренировку</a>
@@ -112,7 +113,9 @@ watch(menu, async (v) => {
       </nav>
       </Transition>
     </header>
-    <div v-if="menu" class="lg:hidden fixed inset-0 z-30 bg-black/60" aria-hidden="true" @click="menu = false" />
+    <Transition enter-from-class="opacity-0" leave-to-class="opacity-0" enter-active-class="transition-opacity duration-300" leave-active-class="transition-opacity duration-200">
+      <div v-if="menu" class="lg:hidden fixed inset-0 z-30 bg-black/60" aria-hidden="true" @click="menu = false" />
+    </Transition>
 
     <main id="top">
       <!-- первый экран -->
@@ -133,20 +136,20 @@ watch(menu, async (v) => {
         <div class="relative h-full mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 flex flex-col justify-end pb-5 md:pb-14 [@media(max-height:500px)]:pt-20 [@media(max-height:500px)]:pb-4">
           <!-- на десктопе заголовок с кнопкой — по центру высоты (под шапкой), адрес — внизу -->
           <div class="lg:flex-1 lg:flex lg:flex-col lg:justify-center lg:pt-20">
-            <h1 data-reveal class="font-display font-bold uppercase leading-[.95] tracking-[-.03em] text-[clamp(28px,9.8vw,64px)] lg:text-[clamp(48px,4.8vw,78px)] [@media(max-height:500px)]:text-[34px]">
-              Тренировки<br>по&nbsp;боксу<br>в&nbsp;Липецке
+            <h1 class="font-display font-bold uppercase leading-[.95] tracking-[-.03em] text-[clamp(28px,9.8vw,64px)] lg:text-[clamp(48px,4.8vw,78px)] [@media(max-height:500px)]:text-[34px]">
+              <span v-for="(l, i) in ['Тренировки', 'по\u00a0боксу', 'в\u00a0Липецке']" :key="l" class="hero-line" :style="`--step:${i}`"><span>{{ l }}</span></span>
             </h1>
-            <p data-reveal style="--d:120ms" class="mt-4 md:mt-6 max-w-[40ch] text-lg md:text-[22px] text-bone/85 leading-snug">
+            <p style="--step:3" class="hero-in mt-4 md:mt-6 max-w-[40ch] text-lg md:text-[22px] text-bone/85 leading-snug">
               {{ nb('Групповые и персональные занятия.') }}
             </p>
-            <div data-reveal style="--d:220ms" class="mt-8 flex flex-col sm:flex-row gap-3">
+            <div style="--step:4" class="hero-in mt-8 flex flex-col sm:flex-row gap-3">
               <a :href="site.telegram" class="btn btn-red group px-8 h-[60px] text-[17px] max-[359px]:text-[16px]">
                 Записаться на тренировку
                 <ArrowRight :size="20" class="transition-transform duration-300 group-hover:translate-x-1" />
               </a>
             </div>
           </div>
-          <div class="mt-7 md:mt-16 lg:mt-0 pt-4 md:pt-5 border-t border-white/15 flex items-center justify-between text-sm text-bone/60">
+          <div style="--step:5" class="hero-in mt-7 md:mt-16 lg:mt-0 pt-4 md:pt-5 border-t border-white/15 flex items-center justify-between text-sm text-bone/60">
             <span class="inline-flex items-center gap-2"><MapPin :size="16" /> {{ site.city }}, {{ site.address }}</span>
             <a href="#coach" class="hidden sm:inline-flex items-center gap-2 h-11 -my-3 hover:text-bone transition-colors">Листайте <ArrowDown :size="16" /></a>
           </div>
@@ -165,12 +168,10 @@ watch(menu, async (v) => {
             </div>
           </figure>
           <div>
-            <h2 data-reveal class="h2">
-              Классическая школа бокса и&nbsp;внимание к&nbsp;каждому
-            </h2>
+            <h2 class="h2"><Rise>Классическая школа бокса и&nbsp;внимание к&nbsp;каждому</Rise></h2>
             <div data-reveal style="--d:100ms" class="mt-8 space-y-5 text-lg text-bone/80 leading-relaxed max-w-[58ch]">
-              <p>{{ nb('Я тренирую больше пяти лет: взрослых, которые пришли с нуля, и ребят, которые выходят на ринг и привозят медали с турниров.') }}</p>
-              <p>{{ nb('Ставлю технику по классической школе. На каждой тренировке смотрю за каждым и поправляю ошибки — так техника становится привычкой, а не набором движений.') }}</p>
+              <p>{{ nb('Тренирую взрослых, которые пришли с нуля, и ребят, которые привозят медали с турниров.') }}</p>
+              <p>{{ nb('На каждой тренировке смотрю за каждым и поправляю ошибки, пока техника не станет привычкой.') }}</p>
             </div>
             <dl data-reveal style="--d:180ms" class="mt-12 md:mt-14 grid grid-cols-2 gap-6 border-t border-white/15 pt-8">
               <div v-for="f in site.facts" :key="f.label">
@@ -196,11 +197,7 @@ watch(menu, async (v) => {
       <!-- форматы -->
       <section id="training" data-nav="#training" class="scroll-mt-20 py-20 md:py-40 bg-night-2">
         <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10">
-          <div class="flex flex-col gap-6">
-            <h2 data-reveal class="h2">Тренировки по&nbsp;боксу</h2>
-            <p data-reveal class="max-w-[42ch] text-bone/70 text-lg">{{ nb('Три формата — выберите свой или спросите меня, с чего лучше начать.') }}</p>
-          </div>
-
+          <h2 class="h2"><Rise>Тренировки по&nbsp;боксу</Rise></h2>
         </div>
 
         <!-- фото в край экрана, текст — по полю контейнера -->
@@ -224,7 +221,7 @@ watch(menu, async (v) => {
       <!-- первая тренировка -->
       <section data-nav="" class="py-20 md:py-40">
         <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10">
-          <h2 data-reveal class="h2 max-w-[16ch]">Как проходит первая тренировка</h2>
+          <h2 class="h2 max-w-[16ch]"><Rise>Как проходит первая тренировка</Rise></h2>
           <ol class="mt-12 md:mt-20 border-b border-white/15">
             <li v-for="(s, i) in site.steps" :key="s.title" data-reveal class="border-t border-white/15 py-8 md:py-11 grid grid-cols-[2.25rem_1fr] md:grid-cols-[1fr_5fr_6fr] gap-x-3 md:gap-x-8 gap-y-3 items-baseline">
               <span class="font-display font-medium text-lg md:text-xl text-blood-text tabular-nums" aria-hidden="true">{{ i + 1 }}</span>
@@ -239,7 +236,7 @@ watch(menu, async (v) => {
       <section data-nav="" class="pb-20 md:pb-40">
         <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10">
           <div class="flex items-end justify-between gap-6">
-            <h2 data-reveal class="h2">Зал и ученики</h2>
+            <h2 class="h2"><Rise>Зал и ученики</Rise></h2>
             <a :href="site.vk" class="group hidden sm:inline-flex items-center gap-3 min-h-11 font-semibold border-b border-white/25 hover:border-blood-text transition-colors">Больше во ВКонтакте <ArrowRight :size="18" class="text-blood-text transition-transform group-hover:translate-x-1" /></a>
           </div>
           <div class="mt-12 md:mt-16 grid grid-cols-2 lg:grid-cols-12 gap-3 md:gap-4">
@@ -256,7 +253,7 @@ watch(menu, async (v) => {
       <section id="faq" data-nav="#faq" class="scroll-mt-20 py-20 md:py-40 bg-night-2">
         <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 grid lg:grid-cols-[5fr_7fr] gap-10 lg:gap-20">
           <div class="lg:sticky lg:top-28 self-start">
-            <h2 data-reveal class="h2 lg:-mt-2">Вопросы</h2>
+            <h2 class="h2 lg:-mt-2"><Rise>Вопросы</Rise></h2>
             <p data-reveal style="--d:100ms" class="mt-5 text-lg text-bone/70 max-w-[32ch]">{{ nb('Не нашли ответ? Напишите — отвечу сам.') }}</p>
             <a data-reveal style="--d:160ms" :href="site.telegram" class="group mt-4 inline-flex items-center gap-3 min-h-11 font-semibold border-b border-white/25 hover:border-blood-text transition-colors"><Send :size="17" class="text-blood-text" /> Написать в Telegram</a>
           </div>
@@ -283,7 +280,7 @@ watch(menu, async (v) => {
           <div class="absolute -inset-px bg-gradient-to-t from-night from-[1%] via-transparent via-45% to-transparent lg:via-night/60 lg:via-30% lg:to-60%" />
         </div>
         <div class="relative mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 -mt-24 lg:mt-0 pb-16 lg:py-40">
-          <h2 data-reveal class="font-display font-bold uppercase leading-[.95] tracking-[-.03em] text-[clamp(32px,9vw,64px)] lg:text-[clamp(48px,5vw,88px)] max-w-[14ch]">Приходите на&nbsp;первую тренировку</h2>
+          <h2 class="font-display font-bold uppercase leading-[.95] tracking-[-.03em] text-[clamp(32px,9vw,64px)] lg:text-[clamp(48px,5vw,88px)] max-w-[14ch]"><Rise>Приходите на&nbsp;первую тренировку</Rise></h2>
           <p data-reveal style="--d:100ms" class="mt-6 max-w-[48ch] text-lg md:text-xl text-bone/80">{{ nb('Напишите в Telegram или позвоните — подберу группу и время. Отвечаю сам.') }}</p>
           <div data-reveal style="--d:180ms" class="mt-10 flex flex-wrap gap-3">
             <a :href="site.telegram" class="btn btn-red px-8 h-[60px] text-[17px] max-sm:w-full"><Send :size="19" /> Написать в Telegram</a>
@@ -299,7 +296,7 @@ watch(menu, async (v) => {
     </main>
 
     <!-- кнопка записи на телефоне после первого экрана -->
-    <Transition enter-from-class="translate-y-full" leave-to-class="translate-y-full" enter-active-class="transition-transform duration-300" leave-active-class="transition-transform duration-300">
+    <Transition enter-from-class="translate-y-full" leave-to-class="translate-y-full" enter-active-class="transition-[translate] duration-500 ease-soft" leave-active-class="transition-[translate] duration-300 ease-soft">
       <div v-if="pastHero && !atContacts && !menu && !consentOpen" class="sm:hidden fixed inset-x-0 bottom-0 z-40 p-3 pb-[max(.75rem,env(safe-area-inset-bottom))] bg-night/95 border-t border-white/10 flex gap-2">
         <a :href="site.telegram" class="btn btn-red flex-1 h-12">Записаться на тренировку</a>
         <a :href="site.phoneHref" class="btn btn-line size-12 shrink-0" aria-label="Позвонить"><Phone :size="20" /></a>
