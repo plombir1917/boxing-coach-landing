@@ -266,7 +266,8 @@ watch(menu, async (v) => {
                 {{ nb(f.q) }}
                 <Plus :size="22" class="shrink-0 text-bone/60 transition-transform duration-300 group-open:rotate-45" />
               </summary>
-              <p class="pb-7 -mt-1 max-w-[62ch] text-bone/75 text-lg leading-relaxed">{{ nb(f.a) }}</p>
+              <!-- сдвиг через top: отрицательный margin при сворачивании даёт скачок на 4 px -->
+              <p class="relative -top-1 pb-6 max-w-[62ch] text-bone/75 text-lg leading-relaxed">{{ nb(f.a) }}</p>
             </details>
           </div>
         </div>
