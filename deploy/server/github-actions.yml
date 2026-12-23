@@ -1,0 +1,74 @@
+# Каждый пуш собирает и проверяет сайт. Пуш в main ещё и выкладывает его,
+# если в deploy/site.conf указан домен.
+name: Сайт
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      domain: ${{ steps.conf.outputs.domain }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: deploy/build.sh
+      - id: conf
+        run: . deploy/site.conf; echo "domain=$DOMAIN" >> "$GITHUB_OUTPUT"
+      - run: tar -C .output/public -czf site.tar.gz .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: site.tar.gz
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.domain != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: production
+    # Две выкладки сразу не идут, начатая не прерывается.
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    env:
+      DOMAIN: ${{ needs.build.outputs.domain }}
+      TARGET: deploy@${{ secrets.DEPLOY_HOST }}
+      RELEASE: ${{ github.run_number }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+      - name: Ключ сервера
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519; printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts)
+      - name: Выкладка
+        run: |
+          RELEASE="$(date -u +%Y%m%d-%H%M%S)-$RELEASE"
+          ssh "$TARGET" "mkdir -p /var/www/boxing/releases/$RELEASE && tar -C /var/www/boxing/releases/$RELEASE -xzf -" < site.tar.gz
+          ssh "$TARGET" "sh -s $RELEASE" < deploy/server/release.sh
+      - name: Проверка сайта, при неудаче — возврат прежней версии
+        run: |
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -m 15 -w '%{http_code}' "https://$DOMAIN/" || true)
+            [ "$code" != 200 ] || { echo "https://$DOMAIN/ отвечает"; exit 0; }
+            sleep 5
+          done
+          echo "https://$DOMAIN/ отвечает «$code», возвращаю прежнюю версию"
+          ssh "$TARGET" "sh -s back" < deploy/server/release.sh || true
+          exit 1

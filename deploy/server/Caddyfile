@@ -1,4 +1,4 @@
-# Шаблон: setup.sh подставляет домен вместо __DOMAIN__. HTTPS Caddy получает и продлевает сам.
+# Шаблон: при настройке сервера заменить __DOMAIN__ на домен. HTTPS Caddy получает и продлевает сам.
 www.__DOMAIN__ {
 	redir https://__DOMAIN__{uri} permanent
 }
@@ -26,7 +26,7 @@ __DOMAIN__ {
 	@slash path_regexp slash ^/([^/].*)/$
 	redir @slash /{re.slash.1} permanent
 
-	try_files {path} {path}/index.html
+	try_files {path} {path}.html {path}/index.html
 	file_server
 
 	handle_errors {

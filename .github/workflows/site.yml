@@ -1,0 +1,48 @@
+# Каждый пуш собирает и проверяет сайт. Пуш в main ещё и публикует его на GitHub Pages,
+# если в deploy/site.conf указан домен.
+name: Сайт
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      domain: ${{ steps.conf.outputs.domain }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: deploy/build.sh
+      - id: conf
+        run: . deploy/site.conf; echo "domain=$DOMAIN" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && steps.conf.outputs.domain != ''
+        with:
+          path: .output/public
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.domain != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: https://${{ needs.build.outputs.domain }}
+    # Две публикации сразу не идут, начатая не прерывается.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/deploy-pages@v5

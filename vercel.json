@@ -3,6 +3,7 @@
   "framework": "nuxtjs",
   "buildCommand": "npm run generate",
   "outputDirectory": ".output/public",
+  "cleanUrls": true,
   "headers": [
     {
       "source": "/img/(.*)",

@@ -1,6 +1,6 @@
 import tailwindcss from '@tailwindcss/vite'
 
-// Адрес сайта и ключи задаются при сборке; для боевого сервера — в deploy/site.conf.
+// Адрес сайта и ключи задаются при сборке; для боевого сайта — в deploy/site.conf.
 const siteUrl = (process.env.NUXT_PUBLIC_SITE_URL || 'https://boxing-plaxin.vercel.app').replace(/\/$/, '')
 // Черновик на vercel.app закрыт от поиска: иначе он станет дублем боевого сайта.
 const preview = siteUrl.includes('vercel.app')
@@ -21,7 +21,8 @@ export default defineNuxtConfig({
     },
   },
   experimental: { payloadExtraction: false },
-  nitro: { prerender: { routes: ['/privacy', '/robots.txt', '/sitemap.xml'] } },
+  // privacy.html, а не privacy/index.html: иначе GitHub Pages уводит /privacy на /privacy/
+  nitro: { prerender: { autoSubfolderIndex: false, routes: ['/privacy', '/robots.txt', '/sitemap.xml'] } },
   css: ['~/assets/css/main.css'],
   vite: { plugins: [tailwindcss()] },
   fonts: {

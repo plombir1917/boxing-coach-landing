@@ -6,7 +6,7 @@ const bad = []
 const ok = (c, m) => { if (!c) bad.push(m) }
 const read = f => readFileSync(join(dir, f), 'utf8')
 const one = (h, re) => [...h.matchAll(re)].map(m => m[1])
-const pages = { '/': 'index.html', '/privacy': 'privacy/index.html' }
+const pages = { '/': 'index.html', '/privacy': 'privacy.html' }
 for (const [path, file] of Object.entries(pages)) {
   if (!existsSync(join(dir, file))) { bad.push('нет ' + file); continue }
   const h = read(file)
@@ -19,7 +19,7 @@ for (const [path, file] of Object.entries(pages)) {
   const robots = one(h, /<meta name="robots" content="([^"]*)"/g).join()
   ok(path === '/' ? robots.startsWith('index') : robots.startsWith('noindex'), path + ': robots = ' + robots)
   const refs = [...one(h, /(?:src|href)="(\/[^"#?]*)/g), ...one(h, /(?:srcset|imagesrcset)="([^"]*)"/g).flatMap(s => s.split(',').map(x => x.trim().split(/[ ?]/)[0]))]
-  for (const r of new Set(refs)) ok(existsSync(join(dir, r)), `${path}: нет файла ${r}`)
+  for (const r of new Set(refs)) ok(existsSync(join(dir, r)) || existsSync(join(dir, r + ".html")), `${path}: нет файла ${r}`)
   for (const j of one(h, /<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) { try { JSON.parse(j) } catch { bad.push(path + ': разметка не читается') } }
 }
 const home = read('index.html')
