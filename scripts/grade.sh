@@ -5,6 +5,7 @@
 set -e
 cd "$(dirname "$0")/.."
 TARGET=${TARGET:-8}
+Q=${Q:-86}     # качество WebP; для кадров с мелкой фактурой (kids4) — Q=70
 YT=${YT:-88}   # целевая средняя яркость 0–255
 mkdir -p public/img/w
 [ $# -gt 0 ] || set -- photos-src/*.jpg   # можно передать отдельные файлы
@@ -19,7 +20,7 @@ for src in "$@"; do
   # цвет и уменьшение за один проход из исходника (без повторного сжатия), Lanczos — резче при уменьшении
   ffmpeg -v error -y -i "$src" -vf "$vf" -q:v 2 "public/img/$b.jpg"
   for w in 800 1200 1600; do
-    ffmpeg -v error -y -i "$src" -vf "$vf,scale='min($w,iw)':-2:flags=lanczos+accurate_rnd+full_chroma_int" -c:v libwebp -preset photo -quality 86 "public/img/w/$b-$w.webp"
+    ffmpeg -v error -y -i "$src" -vf "$vf,scale='min($w,iw)':-2:flags=lanczos+accurate_rnd+full_chroma_int" -c:v libwebp -preset photo -quality $Q "public/img/w/$b-$w.webp"
   done
   echo "$b sat=$sat k=$k y=$y br=$br"
 done

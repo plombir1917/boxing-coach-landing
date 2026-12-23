@@ -3,53 +3,18 @@ import { ArrowRight, ArrowDown, Phone, Send, MapPin, Plus, Menu, X } from 'lucid
 import { site } from '~/data/site'
 
 const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(site.mapQuery)}`
-const siteUrl = useRuntimeConfig().public.siteUrl as string
-const title = 'Игорь Плаксин — тренер по боксу в Липецке'
-const description = 'Бокс в Липецке: персональные тренировки, группы для взрослых и детей. Тренер Игорь Плаксин. Запишитесь на пробную тренировку.'
-useSeoMeta({
-  title,
-  description,
-  themeColor: '#0d0c0b',
-  ogType: 'website',
-  ogLocale: 'ru_RU',
-  ogSiteName: 'Игорь Плаксин — тренер по боксу',
-  ogTitle: title,
-  ogDescription: description,
-  ogUrl: siteUrl + '/',
-  ogImageAlt: 'Бокс в Липецке — тренер Игорь Плаксин',
-  ogImage: `${siteUrl}/og.jpg`,
-  ogImageWidth: 1200,
-  ogImageHeight: 630,
-  twitterCard: 'summary_large_image',
-})
+const { siteUrl, metrikaId } = useRuntimeConfig().public
+const title = 'Бокс в Липецке — тренер Игорь Плаксин, группы для взрослых и детей'
+const description = 'Тренировки по боксу в Липецке: персональные занятия, группы для взрослых и детей, можно с нуля. Зал бокса на улице Звёздной. Запись в Telegram и по телефону.'
+// на телефоне берём кадр чуть меньше точного размера: первый экран открывается быстрее, разница не видна
+const heroSizes = '(min-width:1024px) max(58vw, 130vh), max(100vw, 56vh)'
+usePageSeo({ title, description, path: '/' })
 useHead({
-  link: [
-    { rel: 'canonical', href: siteUrl + '/' },
-    { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
-    { rel: 'icon', type: 'image/png', sizes: '96x96', href: '/favicon-96x96.png' },
-    { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
-    { rel: 'manifest', href: '/site.webmanifest' },
-    ...['hero-back', 'hero-fg'].map(n => ({ rel: 'preload', as: 'image', type: 'image/webp', imagesrcset: `/img/w/${n}-800.webp 800w, /img/w/${n}-1200.webp 1200w, /img/w/${n}-1600.webp 1428w`, imagesizes: '(min-width:1024px) max(58vw, 130vh), max(100vw, 86vh)', fetchpriority: 'high' })),
-  ],
-  script: [{
-    type: 'application/ld+json',
-    innerHTML: JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'SportsActivityLocation',
-      name: 'Бокс с Игорем Плаксиным',
-      description,
-      url: siteUrl + '/',
-      hasMap: mapUrl,
-      areaServed: site.city,
-      image: `${siteUrl}/og.jpg`,
-      telephone: site.phone,
-      address: { '@type': 'PostalAddress', addressLocality: site.city, streetAddress: site.address, addressCountry: 'RU' },
-      sameAs: [site.telegram, site.vk],
-      employee: { '@type': 'Person', name: site.coach, jobTitle: 'Тренер по боксу' },
-    }),
-  }],
+  link: ['hero-back', 'hero-fg'].map(n => ({ rel: 'preload', as: 'image', type: 'image/webp', imagesrcset: `/img/w/${n}-800.webp 800w, /img/w/${n}-1200.webp 1200w, /img/w/${n}-1600.webp 1428w`, imagesizes: heroSizes, fetchpriority: 'high' })),
+  script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(schemaGraph({ siteUrl, title, description, mapUrl })) }],
 })
 useReveal()
+const { open: consentOpen, show: openConsent } = useMetrika()
 
 const nav = [
   { href: '#coach', label: 'Тренер' },
@@ -63,7 +28,6 @@ const pastHero = ref(false)
 const atContacts = ref(false)
 const active = ref('')
 const root = ref<HTMLElement | null>(null)
-const heroSizes = '(min-width:1024px) max(58vw, 130vh), max(100vw, 86vh)'
 const lw = (n: string) => `/img/w/${n}-800.webp 800w, /img/w/${n}-1200.webp 1200w, /img/w/${n}-1600.webp 1428w`
 const layers = ref<HTMLElement | null>(null)
 // первый экран: слои плавно следуют за курсором, на телефоне — за прокруткой; в покое медленно плывут сами
@@ -125,7 +89,7 @@ watch(menu, async (v) => {
       :class="menu || scrolled ? 'bg-night border-b border-white/10 before:bg-night' : 'bg-transparent border-b border-transparent before:bg-transparent'"
     >
       <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] h-16 md:h-20 px-5 md:px-10 flex lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-6">
-        <a href="#top" class="leading-tight py-1.5 justify-self-start" aria-label="Игорь Плаксин, тренер по боксу — наверх">
+        <a href="#top" class="leading-tight py-1.5 justify-self-start" aria-label="Игорь Плаксин тренер по боксу — наверх">
           <span class="block font-display font-semibold text-[15px] md:text-base tracking-tight">Игорь Плаксин</span>
           <span class="block text-[12px] text-mute">тренер по боксу</span>
         </a>
@@ -232,8 +196,8 @@ watch(menu, async (v) => {
       <!-- форматы -->
       <section id="training" data-nav="#training" class="scroll-mt-20 py-20 md:py-40 bg-night-2">
         <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10">
-          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <h2 data-reveal class="h2">Тренировки</h2>
+          <div class="flex flex-col gap-6">
+            <h2 data-reveal class="h2">Тренировки по&nbsp;боксу</h2>
             <p data-reveal class="max-w-[42ch] text-bone/70 text-lg">{{ nb('Три формата — выберите свой или спросите меня, с чего лучше начать.') }}</p>
           </div>
 
@@ -243,7 +207,7 @@ watch(menu, async (v) => {
         <div class="gut mt-14 md:mt-20 space-y-20 lg:space-y-28">
           <article v-for="(f, i) in site.formats" :key="f.title" class="grid items-center" :class="i % 2 ? 'lg:grid-cols-[43fr_57fr]' : 'lg:grid-cols-[57fr_43fr]'">
             <div data-photo class="overflow-hidden" :class="i % 2 ? 'lg:order-2' : ''">
-              <Photo :src="f.img" :alt="f.title" sizes="(min-width:1024px) 57vw, 100vw" class="bw w-full aspect-[4/3] md:aspect-[16/10] lg:aspect-auto lg:h-[clamp(480px,42vw,760px)] object-cover" :style="{ objectPosition: f.pos }" />
+              <Photo :src="f.img" :alt="f.alt" sizes="(min-width:1024px) 57vw, 100vw" class="bw w-full aspect-[4/3] md:aspect-[16/10] lg:aspect-auto lg:h-[clamp(480px,42vw,760px)] object-cover" :style="{ objectPosition: f.pos }" />
             </div>
             <div data-reveal style="--d:120ms" class="pt-8 lg:py-0 px-[var(--gut)]" :class="i % 2 ? 'lg:pr-16 xl:pr-20' : 'lg:pl-16 xl:pl-20'">
               <h3 class="font-display font-medium text-[clamp(25px,2.7vw,42px)] leading-[1.12] tracking-[-.025em]">{{ nb(f.title) }}</h3>
@@ -335,7 +299,7 @@ watch(menu, async (v) => {
 
     <!-- кнопка записи на телефоне после первого экрана -->
     <Transition enter-from-class="translate-y-full" leave-to-class="translate-y-full" enter-active-class="transition-transform duration-300" leave-active-class="transition-transform duration-300">
-      <div v-if="pastHero && !atContacts && !menu" class="sm:hidden fixed inset-x-0 bottom-0 z-40 p-3 pb-[max(.75rem,env(safe-area-inset-bottom))] bg-night/95 border-t border-white/10 flex gap-2">
+      <div v-if="pastHero && !atContacts && !menu && !consentOpen" class="sm:hidden fixed inset-x-0 bottom-0 z-40 p-3 pb-[max(.75rem,env(safe-area-inset-bottom))] bg-night/95 border-t border-white/10 flex gap-2">
         <a :href="site.telegram" class="btn btn-red flex-1 h-12">Записаться на тренировку</a>
         <a :href="site.phoneHref" class="btn btn-line size-12 shrink-0" aria-label="Позвонить"><Phone :size="20" /></a>
       </div>
@@ -344,7 +308,11 @@ watch(menu, async (v) => {
     <footer class="border-t border-white/10">
       <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-sm text-mute">
         <span>© 2026 Игорь Плаксин, тренер по боксу · Липецк</span>
-        <a href="#top" class="inline-flex items-center min-h-11 hover:text-bone">Наверх</a>
+        <span class="flex flex-wrap gap-x-6">
+          <a href="/privacy" class="inline-flex items-center min-h-11 hover:text-bone">Персональные данные</a>
+          <button v-if="metrikaId" type="button" class="inline-flex items-center min-h-11 hover:text-bone" @click="openConsent">Настройки cookie</button>
+          <a href="#top" class="inline-flex items-center min-h-11 hover:text-bone">Наверх</a>
+        </span>
       </div>
     </footer>
   </div>
