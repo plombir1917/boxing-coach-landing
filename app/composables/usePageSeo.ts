@@ -22,8 +22,10 @@ export function usePageSeo(p: { title: string; description: string; path: string
   useHead({
     link: [
       { rel: 'canonical', href: url },
+      { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
       { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
       { rel: 'icon', type: 'image/png', sizes: '96x96', href: '/favicon-96x96.png' },
+      { rel: 'icon', type: 'image/png', sizes: '120x120', href: '/favicon-120x120.png' }, // размер, который советует Яндекс
       { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
       { rel: 'manifest', href: '/site.webmanifest' },
     ],
