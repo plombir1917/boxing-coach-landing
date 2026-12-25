@@ -17,7 +17,7 @@ function start(id: string) {
   }
   const s = document.createElement('script')
   s.async = true
-  s.src = 'https://mc.yandex.ru/metrika/tag.js'
+  s.src = `https://mc.yandex.ru/metrika/tag.js?id=${id}`
   document.head.append(s)
   // вебвизор выключен: записи действий посетителей для этого сайта не нужны
   w.ym(Number(id), 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: false })
@@ -34,16 +34,12 @@ export function useMetrika() {
   return {
     open,
     show: () => { open.value = true },
-    init: () => {
-      if (!id) return
+    // ответ с прошлого раза: включает счётчик или говорит, что пора спросить
+    restore: () => {
+      if (!id) return false
       const v = read()
-      if (v === 'yes') return start(id)
-      if (v === 'no') return
-      const cta = document.querySelector('#top .btn-red')
-      if (!cta || matchMedia('(min-width: 1024px) and (min-height: 700px)').matches) { open.value = true; return }
-      // на телефоне плашка закрыла бы кнопку записи — ждём, пока первый экран прокрутят
-      const io = new IntersectionObserver(([e]) => { if (e && !e.isIntersecting) { io.disconnect(); open.value = true } })
-      io.observe(cta)
+      if (v === 'yes') start(id)
+      return !v
     },
     answer: (yes: boolean) => {
       save(yes ? 'yes' : 'no')

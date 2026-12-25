@@ -14,7 +14,7 @@ useHead({
   script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(schemaGraph({ siteUrl, title, description, mapUrl })) }],
 })
 useReveal()
-const { open: consentOpen, show: openConsent } = useMetrika()
+const { show: openConsent } = useMetrika()
 
 const nav = [
   { href: '#coach', label: 'Тренер' },
@@ -297,7 +297,7 @@ watch(menu, async (v) => {
 
     <!-- кнопка записи на телефоне после первого экрана -->
     <Transition enter-from-class="translate-y-full" leave-to-class="translate-y-full" enter-active-class="transition-[translate] duration-500 ease-soft" leave-active-class="transition-[translate] duration-300 ease-soft">
-      <div v-if="pastHero && !atContacts && !menu && !consentOpen" class="sm:hidden fixed inset-x-0 bottom-0 z-40 p-3 pb-[max(.75rem,env(safe-area-inset-bottom))] bg-night/95 border-t border-white/10 flex gap-2">
+      <div v-if="pastHero && !atContacts && !menu" class="sm:hidden fixed inset-x-0 bottom-0 z-40 p-3 pb-[max(.75rem,env(safe-area-inset-bottom))] bg-night/95 border-t border-white/10 flex gap-2">
         <a :href="site.telegram" class="btn btn-red flex-1 h-12">Записаться на тренировку</a>
         <a :href="site.phoneHref" class="btn btn-line size-12 shrink-0" aria-label="Позвонить"><Phone :size="20" /></a>
       </div>

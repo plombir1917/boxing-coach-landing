@@ -1,16 +1,36 @@
 <script setup lang="ts">
-const { open, init, answer } = useMetrika()
-onMounted(init)
+// Вопрос про cookie. Сам показывается только между первым экраном и контактами, чтобы не закрывать
+// ни заголовок с кнопкой, ни телефон, ни подвал. На телефоне стоит над липкой кнопкой записи.
+const { open, restore, answer } = useMetrika()
+const ask = ref(false)
+const free = ref(false)
+const visible = computed(() => open.value || (ask.value && free.value))
+
+function place() {
+  const first = document.querySelector('#top > section')
+  const end = document.querySelector('#contacts') ?? document.querySelector('footer')
+  const passed = !first || first.getBoundingClientRect().bottom < innerHeight * .2
+  free.value = passed && (!end || end.getBoundingClientRect().top > innerHeight)
+}
+onMounted(() => {
+  ask.value = restore()
+  place()
+  // capture: в браузере Telegram прокручивается не окно, а корневой блок
+  document.addEventListener('scroll', place, { passive: true, capture: true })
+  addEventListener('resize', place, { passive: true })
+})
+function reply(yes: boolean) {
+  ask.value = false
+  answer(yes)
+}
 </script>
 <template>
-  <Transition enter-from-class="translate-y-full" leave-to-class="translate-y-full" enter-active-class="transition-transform duration-300" leave-active-class="transition-transform duration-300">
-    <section v-if="open" aria-label="Согласие на cookie" class="fixed inset-x-0 bottom-0 z-40 bg-night-3 text-bone font-body border-t border-white/15 pb-[env(safe-area-inset-bottom)]">
-      <div class="mx-auto max-w-[1320px] 2xl:max-w-[1440px] px-5 md:px-10 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <p class="text-[15px] leading-snug text-bone/85 max-w-[68ch]">Можно включить Яндекс Метрику? Она использует cookie и показывает, как посетители находят сайт. <a href="/privacy" class="underline underline-offset-4 decoration-white/40 hover:text-bone">Подробнее</a></p>
-        <div class="grid grid-cols-2 gap-2 shrink-0">
-          <button type="button" class="btn btn-line px-6 h-11" @click="answer(false)">Нет</button>
-          <button type="button" class="btn btn-line px-6 h-11" @click="answer(true)">Разрешить</button>
-        </div>
+  <Transition enter-from-class="opacity-0 translate-y-4" leave-to-class="opacity-0 translate-y-4" enter-active-class="transition-[opacity,translate] duration-500 ease-soft" leave-active-class="transition-[opacity,translate] duration-200">
+    <section v-if="visible" aria-label="Согласие на cookie" class="fixed inset-x-3 bottom-[calc(4.5rem+max(.75rem,env(safe-area-inset-bottom)))] sm:left-auto sm:right-6 sm:bottom-6 sm:w-[304px] z-20 rounded-[4px] border border-white/15 bg-night-3 p-4 text-bone font-body shadow-[0_16px_48px_rgb(0_0_0/.5)]">
+      <p class="text-[15px] leading-snug text-bone/85">Мы используем cookie. <a href="/privacy" class="underline underline-offset-4 decoration-white/40 hover:text-bone">Подробнее</a></p>
+      <div class="mt-3 grid grid-cols-2 gap-2">
+        <button type="button" class="btn btn-line h-11 text-[15px]" @click="reply(false)">Отклонить</button>
+        <button type="button" class="btn btn-line h-11 text-[15px]" @click="reply(true)">Принять</button>
       </div>
     </section>
   </Transition>
